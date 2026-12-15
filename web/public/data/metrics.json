@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-15",
+  "niches": {
+    "pharmacy": {
+      "mae_model": 0.581,
+      "mae_baseline": 0.788
+    },
+    "clothes": {
+      "mae_model": 0.512,
+      "mae_baseline": 0.76
+    },
+    "bar": {
+      "mae_model": 0.23,
+      "mae_baseline": 0.291
+    }
+  }
+}
