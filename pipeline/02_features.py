@@ -12,7 +12,7 @@ import pandas as pd
 from shapely.geometry import LineString, Point, box
 from shapely.ops import polygonize, unary_union
 
-from config import (AREA_MAX_DIST_M, AREA_NAME, AREA_PATTERN, CELL_SIZE_M, CENTER_LAT, CENTER_LON, CRS_METERS, CRS_WEB,
+from config import (AREA_MAX_DIST_M, AREA_NAME, AREA_NAMES, AREA_PATTERN, CELL_SIZE_M, CENTER_LAT, CENTER_LON, CRS_METERS, CRS_WEB,
                     DATA, KONTUR_GPKG, OSM_FEATURES, PROCESSED, RAW)
 
 
@@ -148,6 +148,8 @@ def microdistrict_name(name: str) -> str:
 def add_area_part(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     """area_part: название микрорайона для квадратов района, иначе пусто."""
     in_area = grid["district_is_micro"] & (grid["district_dist"] <= AREA_MAX_DIST_M)
+    if AREA_NAMES:
+        in_area &= grid["district"].isin(AREA_NAMES)
     grid["area_part"] = grid["district"].where(in_area)
     grid = grid.drop(columns=["district_is_micro", "district_dist"])
     counts = grid["area_part"].value_counts()
