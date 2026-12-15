@@ -1,0 +1,348 @@
+id,name,kind,confidence,lat,lon,same_point
+006e7636-3084-4efe-afb2-007648d8bbcb,Mango,clothing_store,0.8,42.87583,74.620771,1
+010a0a76-8f53-40a8-9e9f-495c349a31f2,Дордой Оптом Байер,womens_clothing_store,0.683,42.881828,74.583435,72
+021e368d-7c2f-452d-abb9-a024e32bdf0c,Ziver,mens_clothing_store,0.241,42.879029,74.616139,2
+03885484-48ab-444b-9b6b-a05571566d1f,Pinta Pub,pub,0.933,42.81655,74.624394,1
+038c509c-20a2-4cc3-a9b3-2e141caf9f46,Bar Light,bar,0.587,42.881828,74.583435,72
+03c0df77-e302-40a4-b36e-89f3a20fa6a2,Женская одежда 936 mistique,womens_clothing_store,0.273,42.8731,74.6003,394
+04ee9958-935a-4f2b-a437-a810cec9b0fe,Two Girls,lingerie_store,0.877,42.876364,74.614572,1
+058adf45-5ab7-4d57-950e-3ebb346e76b4,Крафтовый Пивной Бар- PIVO 139,beer_bar,0.631,42.8727,74.61945,2
+05c6910c-899f-48e3-a8ab-91b34fb1be0a,DIXSE,womens_clothing_store,0.086,42.887412,74.662917,16
+05e56380-7544-4cf0-89a3-3b7a367c9269,LiveBar,bar,0.773,42.85841,74.616825,1
+061c7ba6-3ab9-429c-b88d-b173d6861f55,Mountain Cedar Woolens,womens_clothing_store,0.645,42.869923,74.608702,1
+071530b6-0fbc-45af-a612-19500e247ec5,Save The Ales,pub,0.965,42.870529,74.609605,1
+0824b18d-9591-43e8-bf29-e36bfdb5c0f2,JDM club,bar,0.671,42.84326,74.5972,12
+088dda22-79d4-42bc-ad8e-ed3706203bba,Ночной Клуб Кремль,dance_club,0.526,42.87603,74.577199,1
+08a1229b-c530-43fd-8547-9cfef61d492b,Grace,womens_clothing_store,0.619,42.864979,74.607722,1
+09457650-4d53-4a0d-9a74-95e0429a2386,Bornpretty.kg,womens_clothing_store,0.24,42.8748,74.61036,3
+09a41a5d-8de5-4091-91e3-b29613475f23,Marella,womens_clothing_store,0.85,42.87756,74.566869,1
+0a20fdc3-f02a-48ff-9f09-c86def999f7f,Times Bar,bar,0.96,42.87453,74.6027,1
+0a538e2e-32d2-4a5e-aa5f-73b9393099d5,Vinoteka,wine_bar,0.912,42.81978,74.62813,2
+0ad67999-7176-42f2-9225-87ff5a13010d,Friends cafe,bar,0.41,42.835265,74.573254,1
+0aeacc87-8857-4c1f-abcc-6724dcbfd2ab,Brauer.kg,pub,0.542,42.873102,74.600301,2
+0b4ab074-5566-4b61-b8cf-e1dfa5d8e304,Sokhof,fashion_boutique,0.357,42.8764,74.614599,1
+0b502544-0b8e-439e-9382-a8cb31d86e67,Zira Bishkek,dance_club,0.881,42.834084,74.621217,1
+0d4f9412-c9da-4301-afbd-8b8b9de93858,MilaVitsa,lingerie_store,0.469,42.835747,74.621243,1
+1033bbd3-0e81-4cad-a96c-3455e1b9d534,Isabel Garcia Бишкек,womens_clothing_store,0.526,42.872773,74.596827,1
+1037c930-9817-4bac-a3b9-db70835736b7,GQ Bar,bar,0.687,42.877725,74.58586,1
+11455f15-bd33-4479-a67f-c82127fe9f38,Terranova,clothing_store,0.8,42.874746,74.618973,1
+12e064e0-bfa8-4288-b2e8-2f5e185a4c4e,For You Kg,lingerie_store,0.58,42.874386,74.593328,1
+13e7b873-22f7-470f-af48-ce6568f4e275,Handicraft Boutique of ArtAsian,fashion_boutique,0.77,42.875799,74.599024,1
+157e5a73-026b-44d1-9536-7a4db67033e9,"Платья Оптом, Кыргызстан",clothing_store,0.557,42.881828,74.583435,72
+1717f30e-e539-4026-855d-5d5e364c3a99,Oksana Zigert,childrens_clothing_store,0.343,42.879603,74.611173,1
+172ae891-ebd4-40cf-bc46-ff071d64244c,CoCoGin,bar,0.92,42.842533,74.621611,1
+180d0a41-82f2-47e2-ae9a-d61b3fb3f795,RosaBella,lingerie_store,0.733,42.848272,74.609626,1
+19ff6844-0b4f-493b-b05b-65d013fd90ff,Бутик Мужской Одежды,clothing_store,0.712,42.93694,74.62354,12
+1a16a7d7-7560-431b-9a4c-04462eb52e1b,DILBAR,fashion_boutique,0.464,42.869969,74.604223,1
+1b635b9b-4f92-4a59-9e8e-3fdb613c570f,Buena Vista Afro Cuban Pub,pub,0.769,42.874901,74.599709,1
+1baff09c-a7c2-4e7a-ae66-cbb32d6f2c94,Collezione,clothing_store,0.669,42.855838,74.586417,1
+1c117338-d87f-43b5-a8c4-e3da003ca2db,Mango,clothing_store,0.986,42.874738,74.59061,1
+1d3230b4-498a-4df8-af68-6d0ef7ac79f5,Lebowski Bar,bar,0.623,42.849305,74.623439,6
+1dd2ce9b-4a68-4dc4-8fee-58cf7b2fa1ea,Times Bar,bar,0.973,42.86908,74.602301,1
+1dd7b8c4-c7d0-4b03-98a9-a0c4901c1a90,Kino bar,bar,0.643,42.833709,74.63102,1
+1f6a2bdc-65e2-45e0-b4d4-e654a1a26676,ГлавПивТрест / GlavPivTrest,pub,0.952,42.8596,74.61707,1
+20c07144-688f-42d5-9683-cc97a2a7777d,seitbekovamedina300,womens_clothing_store,0.406,42.851425,74.567685,1
+20c3122a-9a0c-41d5-a013-809a7cfc7a55,ZadubaS Pub,pub,0.768,42.8837,74.55938,1
+2166f67c-cb7a-4f97-b795-cc15d50eb9ed,Бар На Крыше,bar,0.888,42.83758,74.584644,1
+23518ff6-0761-4ea7-9278-27a86ad11034,Салон Классик,clothing_store,0.649,42.8731,74.6003,394
+23ae4e1f-9c75-49d3-b54c-e29d2094851d,Бульвар. Cafe&Bar,bar,0.655,42.8656,74.60635,9
+24752f57-fc16-425d-8330-481aa5f15726,Dvor Bar,bar,0.829,42.854281,74.610259,1
+250a7bf5-6303-4ad2-bf8d-cb38f6c87654,Terranova,clothing_store,0.85,42.856349,74.625394,1
+26d0cc05-198b-42ec-83ae-4e7e71f7d415,Alta Moda,fashion_boutique,0.383,42.851893,74.622636,1
+2778b112-092c-414f-98bc-cf58c8b57094,mgnextra.kg,clothing_store,0.46,42.874108,74.611337,1
+28486a04-1eaf-4c34-b47c-807c4b39ab44,МИКС магазин одежды,clothing_store,0.712,42.874756,74.591517,1
+286652f6-19fb-46b6-8675-895d33d56015,SOUTH SIDE BAR Asanbay,bar,0.525,42.818793,74.622482,1
+287c966b-cbee-4e8b-a115-748ae04450ed,"Магазин женского белья ""Push Up""",womens_clothing_store,0.665,42.875854,74.594808,1
+287d2970-51d0-4ada-b788-e5cb97e09dbc,Пивной центр,beer_bar,0.547,42.81846,74.63101,8
+29317583-39b0-4630-b8b3-f93f99bd108a,Дордой,clothing_store,0.292,42.936204,74.628496,1
+2950de51-d786-4250-9340-b95f6cc83799,Craft Парк,bar,0.827,42.87916,74.56239,2
+2adcb548-e36c-444c-af89-6218021d29cc,Магазин женской одежды mi.moda.kg,clothing_store,0.649,42.876231,74.587963,1
+2b481959-2517-4f7f-ac70-216a647df89b,Тактика Оптом,mens_clothing_store,0.886,42.88508,74.61853,12
+2b725545-6aaa-4d9b-a30e-8c4b23547170,ZadubaS Pub,pub,0.768,42.88393,74.57853,1
+2c0916e9-4472-4659-967e-63ac75f3ee78,StiflersMom,pub,0.82,42.852592,74.609703,1
+2c64b5a6-5e5a-41af-8d37-7ea2764446ad,Qlo.okean,womens_clothing_store,0.336,42.880329,74.588961,1
+2c71548f-e25f-4703-9d2c-c52918b171df,Craft Center,beer_bar,0.903,42.874332,74.604074,1
+2c833731-9041-4d96-b768-a71338daa284,T Λ N · D a,womens_clothing_store,0.208,42.884487,74.603487,269
+2d776407-ba27-41b5-9844-551424c9bd2b,ГлавПивТрест / GlavPivTrest,pub,0.77,42.828552,74.613737,1
+2d8cde93-1ad2-4574-b838-3ab558bea780,Банкетный ЗАЛ АК ТИЛЕК,womens_clothing_store,0.75,42.87545,74.63166,2
+2ecf0e9d-e505-49e1-acc3-a6d420cad63e,Obuvnaya_lavka_kg,bar,0.728,42.875129,74.57971,1
+2ed2929b-f604-407a-93b0-6aa219f3d476,JBI pub,pub,0.461,42.85678,74.621,1
+2eed341e-9e7f-4574-ac8c-887cbda3056c,Женская одежда,womens_clothing_store,0.663,42.8731,74.6003,394
+2f528ed4-ddfb-4100-bb05-0d14d8ee6bc4,Bishkek Park Incity,womens_clothing_store,0.593,42.874372,74.58958,1
+30508adf-77f9-44de-a0e0-97f3f3d66210,beta2,fashion_boutique,0.456,42.830465,74.629816,1
+3134edf5-04fc-4afd-bb7a-2cb275243617,Next,clothing_store,0.8,42.855644,74.585495,1
+325f2ce1-f66d-433d-8248-cd03a63c7cd6,Xl_fashion_gallery_kg,womens_clothing_store,0.55,42.86917,74.61496,3
+3468a7fe-dff1-44c4-9c32-c631072ffb4a,Patrizia,clothing_store,0.595,42.884487,74.603487,269
+34fb8cef-8076-4b16-a9c5-8f1965e3bdbf,Магазин американских брендов,clothing_store,0.697,42.884487,74.603487,269
+35900267-2521-4593-917e-372fc23002e1,Suzie Wong,dance_club,0.8,42.817927,74.620522,1
+386b33e7-af28-469d-94bf-2a9b0a3ab511,Feel Style,clothing_store,0.276,42.845746,74.586533,4
+3891a4e7-0851-4841-acad-6aec2e100e16,Cafe ODNOKLASSNIKI Bar,bar,0.696,42.843547,74.58834,1
+3915b2e2-c05e-4367-b4f1-31a9d7468bbe,Massimo Boutique Эксклюзивная брендовая одежда из Европы Бишкек,clothing_store,0.49,42.881828,74.583435,72
+393c2b87-2e54-4044-ac2b-6598018f4d41,DEBUT.KG,fashion_boutique,0.762,42.867448,74.606084,1
+39cabd53-98d7-4910-9e01-d459a48adadc,tsb - тот самый бар,dance_club,0.749,42.836896,74.618039,1
+3a343e5d-ee6a-4e0f-aabe-5b2f0abde8ca,Leadershop,mens_clothing_store,0.291,42.87715,74.584654,1
+3b831322-f714-4e50-a201-fa6944ce84b1,My Style KG,womens_clothing_store,0.203,42.87511,74.62646,2
+3ba3c6d7-5e73-43bf-8ac4-61aff0cc3a63,Polo Club Seoul,clothing_store,0.153,42.87472,74.59777,48
+3d4f8d0d-9617-4cc7-8a9d-cedb9a836389,Luxor Avenue,fashion_boutique,0.77,42.86449,74.607186,1
+3e57c80b-54b1-4dda-b5ed-8d24bfdc88d7,ACHYQ BAR,bar,0.609,42.869215,74.600289,1
+3f2bc33e-aee8-4cb9-9a4f-6f120109adfd,Скотч.Bar,bar,0.915,42.848058,74.623711,1
+401f287b-8dea-4d0b-b26e-bab6d14714bb,Промзона / Promzona,dance_club,0.567,42.875536,74.598257,1
+403fd7ca-7fec-4e3a-9fbe-44513f2805b9,Nazabrand,womens_clothing_store,0.147,42.884487,74.603487,269
+409b3a8f-2750-428a-b1fa-6551b20f6bac,"Магазин одежды ""Oversize""",clothing_store,0.349,42.823209,74.580084,5
+4133582b-f349-4b9d-9ed7-b217a02d5105,SOUL Art & Design Space,fashion_boutique,0.77,42.852309,74.612985,1
+41cfb943-e866-471a-bbf9-e941fdf77524,4 Mums,clothing_store,0.233,42.852634,74.610016,1
+4584496b-7c2e-4629-b441-8b7eb69b548e,Охота на Овец,bar,0.229,42.8731,74.6003,394
+4587b2e2-d0fe-4c05-9e34-51ca49016c9c,Coffee Center,bar,0.708,42.8731,74.6003,394
+45e31090-12fb-4883-b1cf-f6687327d623,Ayaracollectionkg,womens_clothing_store,0.269,42.8731,74.6003,394
+467c6387-7ab9-474b-8f62-caa863e07890,Marina Rinaldi,womens_clothing_store,0.972,42.867133,74.607345,1
+47b17231-9e09-4605-bba9-9db1381753d5,SOBOLYA,fashion_boutique,0.791,42.880396,74.610643,1
+489eee9e-a410-47ab-980a-e7dfa0d0ba66,Local Pub Bishkek,pub,0.634,42.872962,74.607311,1
+49d34ca8-e7e6-4e01-9d23-016af0c0d2c5,Linstyle.kgz,womens_clothing_store,0.121,42.87458,74.59341,1
+49d647b4-b204-4177-b099-02f370009a3d,Fashion Park,womens_clothing_store,0.527,42.881828,74.583435,72
+49e4275f-b3c7-459c-8425-ced81623365e,Topbrands,clothing_store,0.364,42.873706,74.59577,1
+49edac0b-0330-4528-9017-e3a989d9865e,Магазин детской одежды Радуга,clothing_store,0.372,42.87545,74.63166,2
+4a409a74-b881-4962-a118-940c7936770e,Obuvnaya_lavka_kg,bar,0.76,42.8731,74.6003,394
+4a5faef5-e303-4b0d-834e-4bd66fc55371,МЕГА ЦЕНТР Обуви Бишкек,clothing_store,0.547,42.83569,74.61999,1
+4b0260dc-bd9e-48c0-8231-6255ad647792,"Магазин одежды ""Oversize""",clothing_store,0.356,42.8731,74.6003,394
+4c412718-72a5-4c4b-9a86-24cfd87cdb31,Bar Celona Bishkek,bar,0.779,42.870775,74.610915,1
+4c746097-13b6-4eac-8ecf-c42c6bdb8c05,American Pub,pub,0.814,42.8731,74.6003,394
+4cb0e786-4ced-459f-bf57-fbb985d097af,"МЕХА ""СНЕЖНАЯ КОРОЛЕВА""",womens_clothing_store,0.627,42.846725,74.609619,1
+4cc2e91a-a243-46d0-9204-fd4f7ecc436e,Hidden Room,dance_club,0.59,42.87094,74.605663,1
+4ccdc595-0fa4-4c33-baf2-aad3de2e244d,Бильярдая Плаза Восток,bar,0.557,42.87536,74.65538,4
+4e7b4dd9-8546-4650-b8ae-a4d999aa0ca2,Bigman,clothing_store,0.743,42.857357,74.587258,1
+4eaa7974-0777-4596-b740-ec7e8e75fdb2,Derby Beer and Sports Bar,bar,0.781,42.87318,74.602215,1
+50220fd0-24ce-4686-96dc-7f61e6a13250,Chapan Studio,clothing_store,0.736,42.871632,74.590552,2
+51cd8e10-c95a-4cea-abd1-e1bde811cfbe,LIZA Бутик одежды Бишкек,clothing_store,0.876,42.82593,74.62198,1
+51ee40b0-4723-4b1f-a104-255b6423d200,Gorky Preparty Place,bar,0.948,42.877899,74.591804,2
+524a5ec5-ab1c-41bf-a0ab-2c37f98f86fa,Чемодан Зусмановича,bar,0.877,42.839786,74.623947,1
+53655c4f-9e5d-43ed-9b68-a5774064bf54,Chebak Pub,pub,0.72,42.877725,74.587383,1
+5436058c-0ea3-4bd2-a830-93f0e24c2f26,Dordoy Opt,clothing_store,0.517,42.939735,74.622949,1
+5657c20c-9c68-44f2-94a1-9a5c288ff806,Берлога,pub,0.358,42.891806,74.637085,1
+585068b9-ba23-40e5-b34f-ebeea18fffcf,Жума,clothing_store,0.38,42.874537,74.605278,1
+585ba0c0-084b-4093-ba56-53e587bd58ed,Дордой Оптом Байер,womens_clothing_store,0.6,42.94089,74.62128,10
+588944e1-5b15-4b09-bf7f-f508a5388c83,Craft Local Pub,bar,0.838,42.856838,74.61774,1
+588d538d-9900-4816-a4af-f43cd71368b1,Terranova,clothing_store,0.996,42.874422,74.59007,1
+59740c36-aaf0-4398-bbec-eac9e9a9c4b2,De Luna - Beta Stores 2,clothing_store,0.565,42.831742,74.621595,1
+5a813180-8d04-4014-844d-408c7f3c6cab,Бар КладOFFка,bar,0.944,42.876565,74.608596,1
+5acaf87c-09a4-461b-862c-b8475c8cb11c,Topshop_arzan,clothing_store,0.533,42.84303,74.58551,4
+5b666f93-d80d-4030-878a-a00c4ef6d528,Juan Bar,bar,0.489,42.8738,74.60983,1
+5c91830b-8b2c-49bc-9cc1-6f3f8e6e8861,Belmondo.kg,fashion_boutique,0.271,42.8731,74.6003,394
+5d6a7a5c-36b5-4d1f-82e1-e0185b39433f,CHAPANSAR,clothing_store,0.772,42.871632,74.590552,2
+5e533bca-b322-43a1-8e2a-4ad15e3968b1,ALIBI men's,mens_clothing_store,0.693,42.876216,74.616051,1
+5fbd24cc-6056-44e7-998e-51d9fd771f7d,Мир Пальто,womens_clothing_store,0.78,42.879683,74.623323,1
+60cd1a6e-6f3c-4250-89f5-02a28a63d6a1,"Платья Оптом, Кыргызстан",clothing_store,0.58,42.8731,74.6003,394
+618dbdf7-8f7c-4aea-898b-4c4fd0e170e1,The Lucky Leprechaun Irish Pub,bar,0.691,42.849278,74.613836,1
+61ae5f0b-62bd-4578-9738-c9b3d6068246,Tuman Bar,cocktail_bar,0.504,42.870679,74.611237,1
+627a9b5f-5a2b-43d6-b2cb-4ad8972d373d,Moss_boutique,fashion_boutique,0.531,42.85271,74.60291,1
+631b5ce7-65ff-4846-95ad-a419699d86e3,Salazar.kg,clothing_store,0.538,42.86999,74.59001,6
+63c85154-0134-48cc-af4f-08482aba9002,AiStyle,clothing_store,0.459,42.871597,74.584319,1
+63cf977c-b274-4145-ba02-67d8de1e0a71,Meduza Bar,bar,0.838,42.875335,74.578847,1
+64008951-d28c-45ba-8da7-1a101e561aa8,Онлайн магазин в Бишкеке ,clothing_store,0.152,42.841568,74.636545,1
+65f2a163-ccbf-4eba-8eb3-2776b5f0f986,Пивоварочка,beer_bar,0.626,42.871184,74.628754,1
+66f0fa13-7f85-4c60-b5be-081651007d9d,Паб Штаб,pub,0.618,42.8656,74.60635,9
+67ed3acd-5f46-421b-a231-fa211eb0cfca,bar_burjui,bar,0.532,42.873301,74.616249,1
+68510e15-130c-47c1-b5aa-a182fe2a4412,adelina buyer ,clothing_store,0.246,42.849438,74.633517,2
+68671bcf-8946-47f5-b356-28f978e5eeef,Mexx Bishkek Park,clothing_store,0.588,42.874761,74.59055,1
+69affedb-6d73-4000-b7d9-177240b50c00,Винтаж - винное место,wine_bar,0.88,42.815064,74.627502,1
+6b466a17-e8a5-4bf3-8868-7accbce0c4e8,Pret-A-Porter KG,fashion_boutique,0.549,42.86707,74.607489,7
+6c91932d-999f-4500-932e-45822efb1561,ЗАВОД PUB,pub,0.085,42.833982,74.621511,1
+6d58aa11-a786-41d0-a4c0-d4e689ffe931,Secret.look,womens_clothing_store,0.208,42.81846,74.63101,8
+6dd15429-368c-4b8f-ad86-b3bec8b6df53,Marella,clothing_store,0.8,42.87619,74.612707,1
+6e4bb35e-814d-4a42-bf29-94cbd7330869,Dvor Bar Bish,bar,0.808,42.85659,74.61045,4
+6e6472ea-dc00-4fa7-b290-deb27ac9f0ec,Sajda,clothing_store,0.718,42.875421,74.640448,1
+6ea44a80-794d-4f4b-910d-21fec18ff962,Caravan.kg,womens_clothing_store,0.584,42.87536,74.64353,1
+6ed8dd1d-dd09-459a-9dc9-40ddb804d2ff,Mabuhay,bar,0.994,42.870616,74.583759,1
+6f87ea97-35f1-4708-8f61-413cc96692e8,"Винная лавка ""Энотека Wine Shop""",wine_bar,0.701,42.870771,74.581265,1
+70795183-8517-426d-a71b-ed3d134ef1ce,Nova Women,clothing_store,0.529,42.884487,74.603487,269
+73491115-6e9a-4711-8c26-eebb15039945,Nike Store,fashion_boutique,0.322,42.876169,74.592018,1
+73a790c6-fe01-4538-a388-9e5ac980b20b,Massimo Boutique Эксклюзивная брендовая одежда из Европы Бишкек,clothing_store,0.477,42.8734,74.596055,1
+770eac25-09a2-4b4f-8ec9-dec4fb4144dd,Строй магазин ИК,womens_clothing_store,0.235,42.82871,74.61775,4
+784368ea-25ca-4bfa-9713-f33148faa474,Habibi Resto Club,bar,0.817,42.872105,74.610352,1
+796b395f-98a3-4b99-872c-7669ea34a31d,Vapeteka Bishkek,bar,0.691,42.834,74.622227,1
+7a22f672-f2bc-4978-a5ae-c5c827d12235,Perfetto,fashion_boutique,0.525,42.872345,74.599838,1
+7aef755d-4292-4b2f-8681-6775fef4ed66,Мужская одежда,clothing_store,0.632,42.884487,74.603487,269
+7af3bbf2-8172-4579-b8e2-369c84bbcf33,Belforia,womens_clothing_store,0.093,42.88434,74.60354,39
+7b9cffa6-4829-4023-93f0-f9f48103a959,The BAR,bar,0.766,42.86936,74.603673,1
+7c67747b-34cd-450e-8098-15d20d311f02,"Мир шуб ""Luxury""",womens_clothing_store,0.585,42.884487,74.603487,269
+7f9694b5-165b-4e7c-b87b-c49b1fa3cb70,Good Spirits,bar,0.965,42.875988,74.595001,1
+7f9a497a-87f4-4d11-ba2e-485f293671e8,ЖД ЛОФТ,dance_club,0.985,42.855649,74.587094,1
+803aacf9-a0d1-408b-b707-977d1567b7a6,Дым культуры,bar,0.697,42.859794,74.599655,1
+8105fe9d-41e1-4af4-b3e9-89f5fa7f198b,BBC,beer_bar,0.749,42.851735,74.615844,1
+81e2fa5b-6dee-48e5-9253-71ae114fdb05,Resto-Club Ala-Too,dance_club,0.655,42.841436,74.589506,1
+824f1f8f-b40d-4b5d-a6a6-d297526cc5dc,T Λ N · D a,womens_clothing_store,0.223,42.87032,74.598932,3
+829df150-60e7-445a-ab58-041cbb4b9426,Hype vapebar,bar,0.431,42.878902,74.61511,1
+84a33ae4-ffec-4f89-b11f-3084be7009b0,Munchen Pub,bar,0.978,42.872127,74.610719,1
+84b19f71-ad15-4c20-84d2-fb6650f3b006,Сеть магазинов Фристайл - одежда и обувь в Бишкеке,clothing_store,0.639,42.868141,74.587115,1
+850719c3-cf6e-4ab2-a0a7-443f2dcaad97,Sonun Mag,clothing_store,0.716,42.874558,74.609306,1
+85e35f85-2cc6-437c-9de4-e4af81540e7d,Медерова,bar,0.568,42.853747,74.616952,1
+85fe1bc8-058f-4921-bac3-b3834d64b3a5,4medics.kg,clothing_store,0.278,42.880383,74.595423,1
+86a509ff-2dad-43a1-ae71-bded74519671,Kgmart.ru,clothing_store,0.293,42.854716,74.620621,1
+8798e820-41d9-428b-b0f9-f39607374a92,LEVEL,bar,0.501,42.872402,74.616783,1
+87e230c3-1340-49bf-b2df-fe5968ce71a4,Inglot,fashion_boutique,0.403,42.875576,74.614478,1
+89cb72df-6e1f-4c68-953f-68baee4a39f0,Smokie's Pit Bar,bar,0.74,42.848824,74.612828,1
+8acb5c69-f959-4ac5-96f1-9aa68a62348d,Cuba-Libre Latin Bar,dance_club,0.606,42.875947,74.577762,1
+8b0f6e1d-47f8-4b2f-ac9c-3ef00875acbb,Teplo bar,bar,0.629,42.872804,74.614975,1
+8b38b198-9de9-4cca-9029-324ed16fcf80,Greenwich Pub - Гринвич Паб,pub,0.788,42.873558,74.602375,1
+8bf49949-5c0c-4d35-9d7a-6f9f5fa39638,LANA VERO,clothing_store,0.599,42.869125,74.610061,15
+8c5c0bfb-f2c4-48cd-b138-58d122b11279,Оптом Дордой Белье,lingerie_store,0.53,42.939442,74.625705,1
+8dc58dd0-e73d-4549-8474-2f67ae4aac8f,United Colors of Benetton,clothing_store,0.8,42.855534,74.585052,1
+8ddac8f2-f5ff-4c11-9f11-7ffb196f967f,LiveBar ROOMS,bar,0.658,42.87583,74.59868,1
+8f0f8c0f-6637-4efb-ad48-649e9164b0a4,"ЦУМ 3 этаж, бутик В-19",fashion_boutique,0.463,42.875712,74.614563,1
+90bdf9a1-695d-47ea-8d90-f6d7aec0f991,Одноклассники,bar,0.732,42.843646,74.588337,1
+90e6d89a-3d0d-47d1-8342-da6494d67e5e,Blonder Pub,pub,0.77,42.860508,74.61566,1
+90eace00-b3be-4881-986c-c0a3fe79098b,Магазин женской одежды mi.moda.kg,clothing_store,0.635,42.87218,74.623485,13
+92ac7890-5049-43cb-b28d-4f7d1fbf8289,Imet-Style,clothing_store,0.125,42.919542,74.612251,1
+92c6c1fa-842c-4dd6-a963-03aca501e135,Temple_Bar_Bishkek,bar,0.573,42.8292,74.62425,17
+93de5807-85bb-4ed9-83ba-5cb8cd590d56,Ernis costumes,mens_clothing_store,0.246,42.880095,74.588862,1
+94542f99-9ec4-41ec-920d-45ed462d2a99,Joma,clothing_store,0.532,42.874315,74.59624,1
+94739e6b-6671-4156-a60c-1997a5aeb1ed,Dordoi service big size,clothing_store,0.306,42.94089,74.62128,10
+94e46163-86bc-46c0-a730-8726f2e6877c,Angar18,dance_club,0.509,42.857236,74.668983,1
+9719fff0-ff35-493b-a657-7a44279de95e,"Brooklyn Bar #hellobrooklyn",bar,0.806,42.872335,74.602093,1
+97f749c9-5e32-45c4-aac3-d9a5f6af59db,Craft Парк,bar,0.827,42.828202,74.603966,1
+98993d95-c867-44ff-aff5-7cd614cda90d,МЕГА ЦЕНТР Обуви Бишкек,clothing_store,0.539,42.881828,74.583435,72
+9a264637-097f-4680-b063-208d9d7ad7a7,Таргет2026,childrens_clothing_store,0.229,42.8731,74.6003,394
+9add09e4-2abc-470d-90cc-09eb142f469b,ABC,bar,0.368,42.875996,74.619882,1
+9ae6337d-f4b2-4e45-94d1-0806df104014,Дордой оптом одежда,clothing_store,0.316,42.937212,74.628153,1
+9c2df8e6-b3a2-44ba-9c5c-de16c1a659a8,Qlo.okean,womens_clothing_store,0.348,42.877,74.5847,5
+9d276e59-c4ea-4539-a3da-542b980669f3,Xl_fashion_gallery_kg,womens_clothing_store,0.542,42.881828,74.583435,72
+9d47acdf-cdaa-4a16-bb73-8d163c9f3f30,"Винный бар-бутик ""У Француза""",wine_bar,0.689,42.877314,74.568717,4
+9d4eea1c-bede-4104-a2ec-0ab7ee2a515e,Gan Bei,bar,0.796,42.818068,74.62069,1
+9de55e33-b214-4308-a4a8-a04e2eb7913e,"Шоурум ""Модный Дом""",fashion_boutique,0.923,42.872578,74.596402,1
+9e285b43-9668-4d8e-902f-91441ad8caaa,Americanformnato,clothing_store,0.807,42.8731,74.6003,394
+9f116143-528e-42e3-8d34-8de098dcb8c9,Забей,bar,0.63,42.851963,74.618915,1
+9f7c615f-aef4-47aa-a777-bf38accade19,Night Club PRIDE,dance_club,0.604,42.872247,74.587632,1
+9fa9f640-c923-4b14-942f-2782a8d60c98,Бар КладOFFка,bar,0.926,42.83651,74.62364,1
+a05df07d-0beb-4560-ac26-fc623b37123a,Buyer_zhibek,clothing_store,0.092,42.819787,74.624531,2
+a1010f2b-3429-4737-9961-e97b7b209bd1,Verona Moda Kg,womens_clothing_store,0.333,42.87363,74.61079,2
+a11cee0b-9556-43df-84e2-153816b2a181,Самурай Бишкек,bar,0.898,42.84158,74.586396,1
+a11f7610-3c95-4f32-8c43-49378669d5e0,Terranova,clothing_store,0.85,42.845201,74.554338,1
+a212020a-bff2-4874-bf16-0b6c4e544aa4,Ripans AJ Collection,clothing_store,0.323,42.856273,74.610419,1
+a296a3ab-f930-4bdd-bca1-66ee9f11e8e4,Fashion BB,womens_clothing_store,0.612,42.874554,74.593659,1
+a3c07408-12d3-40d5-bbf4-432d2d0026f4,Pertsy PUB,bar,0.881,42.826378,74.641602,1
+a44a829c-ebbc-4818-a40f-1a715bb6fd95,Барсук,bar,0.372,42.906711,74.593843,1
+a5470fc1-b3f5-48f3-89ed-654e8c576855,BeerMood Pub,pub,0.835,42.81529,74.63977,1
+a6410e04-cccc-4499-9d92-93d32a8a661c,BOSS Store,clothing_store,0.8,42.86792,74.60693,1
+a6b855a7-1379-44bb-a366-b609e77270f9,Bar Light,bar,0.58,42.843622,74.622448,1
+a6d64c81-9810-4d38-a2d8-f95d28121f2c,The Viking Pub,pub,0.77,42.875623,74.583,1
+a74c26a8-d924-47e9-8a75-65790b6b2dcc,Монрой - магазин джинсовой одежды в Бишкеке,clothing_store,0.803,42.872253,74.575796,1
+a7b49ddb-feeb-43e0-89bc-6407e85ba074,Home Bar Park,bar,0.727,42.832086,74.587085,1
+a856c188-d008-4b14-ab64-422ddcef2ead,Сеть магазинов Фристайл - одежда и обувь в Бишкеке,clothing_store,0.613,42.866709,74.61589,1
+a8637eee-738e-486f-833e-eb87b0518478,For You Kg,lingerie_store,0.58,42.881828,74.583435,72
+a9d42de9-e9cf-44ba-890d-1069614e0dd6,BACARDI Dance Club,dance_club,0.349,42.884726,74.636884,1
+aa343925-63e1-414d-8422-b7f1d1b7822d,Brewster Craft Beer,bar,0.994,42.870006,74.602168,1
+ac72e35c-3fe3-44a5-92c8-63bf324bb018,Oculus Cocktail Bar,bar,0.805,42.84079,74.61615,1
+ada195ee-28e3-4af1-a98b-734616773a1f,By.Jibek,clothing_store,0.093,42.819787,74.624531,2
+adcb407e-2177-46a0-8f83-7c33bd983baf,Bаr&Lounge Бишкек,bar,0.53,42.877195,74.608779,1
+adeab8c5-b53e-441b-866c-0064232d9de8,Ziver,mens_clothing_store,0.268,42.8731,74.6003,394
+adf28307-7f64-4ee6-87a7-0393f86be89e,11-ый микрорайон,bar,0.652,42.820109,74.630497,1
+adf69470-1451-415f-a83f-9b7e376b240a,Venezzo,clothing_store,0.659,42.83587,74.615933,1
+aec9f473-3dfd-48b3-aa0e-64743bf0859d,Linstyle.kgz,womens_clothing_store,0.115,42.881828,74.583435,72
+af44bc67-4e4c-4f1a-a7b2-9ba7ebb08eed,Dana,childrens_clothing_store,0.531,42.856976,74.617883,1
+b1a3b86e-827a-4c39-80f1-372fc564168a,Marina Rinaldi,womens_clothing_store,0.85,42.881853,74.607401,1
+b20751e5-9672-47fd-bd8b-2ba7f44cbd37,Посредник Дордой Оптом,womens_clothing_store,0.671,42.938706,74.626865,1
+b275fa57-0179-4d8d-af5d-7a1ea682d743,Bar Guerilla,bar,0.573,42.87361,74.46342,1
+b4d07439-e120-49f2-addb-fc400479caed,Karolina Boutique,womens_clothing_store,0.261,42.875256,74.614091,1
+b568fc93-7c88-4109-bf78-23a3eb611712,Belforia,womens_clothing_store,0.087,42.887412,74.662917,11
+b5853e19-8921-4a0a-8c8e-67c150dfefa6,Kunu-Tunu,bar,0.77,42.87695,74.598051,1
+b6762c34-e164-4bcd-a94e-58e09593393b,Энотека,wine_bar,0.745,42.869125,74.610061,15
+b6d3817b-60d5-4216-bf78-721fdf7acaf0,Mongol bar,bar,0.882,42.89283,74.60936,8
+b6dd0c49-8181-4b7f-9200-044bf695043e,империя пицца karaoke,pub,0.562,42.860874,74.6106,1
+b8452a49-92d7-4f8f-88fd-00a7ebffa20f,GQbar,pub,0.595,42.880414,74.586439,1
+b8f17288-3109-4a6d-8bb7-b73aa2a8c34d,SQ,womens_clothing_store,0.586,42.869577,74.584471,1
+b9a61897-f517-449c-9781-7ea8075a521d,The Brand,clothing_store,0.264,42.876105,74.581225,1
+bc37d22e-835f-464d-aca1-7b394745c3a2,Mignon,childrens_clothing_store,0.572,42.820092,74.618717,1
+bc63f94b-1f0c-4daa-87ba-17b5f7adeb81,Скотч.Bar,bar,0.902,42.84793,74.62728,1
+bd4baa87-7949-4614-91e4-445e0aa54bbe,Aqua_maxx,bar,0.775,42.826978,74.641869,1
+bd62f6d9-a146-4873-a517-08ddd3a2f725,Съезд pub,pub,0.708,42.811915,74.639867,10
+be702076-f780-4f8e-a665-c2172e7213fe,lirus.kg,womens_clothing_store,0.443,42.870765,74.582588,1
+bebac2da-35ab-4e4a-8e18-1410c226b4f5,Panda Kids,childrens_clothing_store,0.297,42.869414,74.612851,1
+bfc4cd42-77f6-4a86-93d5-5213f0f64dc7,Restobar Aurora,dance_club,0.676,42.866252,74.675031,1
+c15eb398-a1f6-42c5-9ab1-ed7d7fffa51f,Hidden Room,dance_club,0.59,42.86646,74.60678,3
+c1e4bc9e-1e46-49dd-883f-bd0d1ee03028,De Rossi,womens_clothing_store,0.655,42.8395,74.6229,2
+c2a2af1a-97d1-483c-957b-173e8ee741e2,"Нижнее бельё ""Тигр Барс"" Дордой Кербен",lingerie_store,0.576,42.937119,74.62804,1
+c2bc9d14-c71a-4fda-844d-a586633b92a4,Medusa night bar,bar,0.704,42.874849,74.579602,1
+c2c7bc83-8e17-4bee-b5a8-c2fff8ee17ff,"Бар ""Чебак""",bar,0.709,42.876496,74.597531,1
+c3a2a472-def0-4fcc-b96d-f38c488bc571,hmel.kg,beer_bar,0.713,42.879304,74.61143,1
+c5080951-7424-4065-854e-597369533c72,Alhaya sheila,womens_clothing_store,0.125,42.884487,74.603487,269
+c5d562ac-492e-40a4-b8f7-ce1db5bf4b3a,Room Pub Bishkek,pub,0.708,42.840884,74.622637,1
+c602572f-dec6-4e79-aa1a-4699de1ddcff,Caravan.kg,womens_clothing_store,0.584,42.876161,74.600145,1
+c735020a-b133-441d-9c2c-45adbceb4fbe,Wine Bar M Chapoutier,wine_bar,0.93,42.866816,74.605198,1
+c7477633-f409-45c4-b3d1-0e5166252932, женская одежда. Платья Бишкек ,womens_clothing_store,0.688,42.87533,74.59133,1
+c83e524e-6a29-42dd-bb6e-762225eb1eae,Таргет2026,childrens_clothing_store,0.231,42.887412,74.662917,16
+c8cb15fb-f504-4e17-a8ff-2fbeed33f4a3,Leadershop,clothing_store,0.599,42.866414,74.610736,1
+c8da4033-f945-4f04-999b-db7e2b25b539,Moss_boutique,fashion_boutique,0.531,42.81705,74.64832,22
+c96a40a4-1cbd-45fa-875b-16d853a4053e,Onni_kgz,womens_clothing_store,0.166,42.887412,74.662917,11
+cb4a5dde-dbd2-42b1-84d2-d98f7e8e3f40,Chapan.kg,fashion_boutique,0.62,42.857672,74.600682,1
+cc4e8855-ee5c-4920-a12b-5ccebda29106,Japan Style,womens_clothing_store,0.52,42.8731,74.6003,394
+cd8a5598-a5c1-469e-9116-f64d4286fb8b,Дордой Онлайн Магазин,womens_clothing_store,0.345,42.8731,74.6003,394
+ceee1d67-db27-4396-b489-97636907180d,"Бар ""Чебак""",bar,0.78,42.877157,74.595838,1
+cf2f20ce-b2e0-48af-9481-5fcf248f8cc4,Americanformnato,clothing_store,0.863,42.815735,74.63671,1
+d08caef6-1de6-44ee-b118-e279e7286ad6,Weekend Max Mara,womens_clothing_store,0.995,42.867269,74.60689,1
+d24607d4-db58-48f0-8b4b-6c652928a138,Bornpretty.kg,womens_clothing_store,0.213,42.850911,74.613284,7
+d278c574-2d2b-418f-8924-8e247f775a4e,Bee • R Shop - Пивной Бар,beer_bar,0.533,42.815,74.639686,1
+d28831f0-1aaf-4d7e-8ce6-574bde954eb6,SomeWhere Bistro,bar,0.979,42.884354,74.601232,1
+d3ddf58b-efbd-4eba-b110-2372fd51e21f,Меховая компания Алия,clothing_store,0.755,42.875198,74.61484,1
+d548e1d3-3f65-4b8c-864d-b021052273fd,Terranova,designer_clothing,0.85,42.876247,74.565786,1
+d5c8912a-1ab6-41c7-ad1e-851ef462abb8,"МЕХА ""СНЕЖНАЯ КОРОЛЕВА""",womens_clothing_store,0.612,42.8576,74.60967,9
+d628eaec-da78-4ac6-aa90-86dc8b6a7455,Alexandra,womens_clothing_store,0.899,42.875495,74.588996,1
+d706084c-3387-43a8-aa50-b70581cfc91a,Seven stars,dance_club,0.605,42.848627,74.587747,1
+d70849c0-3b58-4712-827f-d9fc1b2eb1db,PUDRA boutique,womens_clothing_store,0.512,42.874337,74.618057,1
+d7b679ad-5644-4556-a0c1-eb5799be773a,Aldey,childrens_clothing_store,0.301,42.83698,74.615108,1
+d9de0f8e-d821-4351-8c76-f688126624a1,"WineBar#1",wine_bar,0.836,42.88491,74.58788,1
+da94e23c-a075-4322-80c5-da1fc43807c7,Chocos Bar,bar,0.653,42.875833,74.592881,1
+db80fd21-2aca-4304-b668-ad50537251ee,lirus.kg,womens_clothing_store,0.43,42.873447,74.602343,1
+dcf7397f-defd-47d5-875b-6feba0719f62,TWINSET,womens_clothing_store,0.568,42.8731,74.6003,394
+dd63fbec-509d-4b36-90cb-b6738d1686f4,adelina buyer ,clothing_store,0.247,42.874663,74.544548,1
+de9102ce-6aae-4405-85d3-294df3a0479d,Комплекс-Бар Бишкек,bar,0.783,42.8731,74.6003,394
+def8d952-c1a3-4793-8218-c32db5671ccb,Onni_kgz,womens_clothing_store,0.166,42.88434,74.60354,39
+df775338-9b4e-4a2a-8986-9d0434687404,SADU Шашлык ПАБ,pub,0.571,42.872143,74.623782,1
+e0194722-3f51-4c71-adeb-095c67b73107,BYG - Создайте свою коллекцию одежды,clothing_store,0.3,42.871938,74.586182,1
+e0b95b6e-2116-4765-8875-0b615c79d055,The No Name Bar,bar,0.96,42.866598,74.609881,1
+e2cf9b8e-1628-44e5-b1c7-46c3bb7ff816,Bar@191,pub,0.99,42.879303,74.611732,4
+e30a3adf-9c25-4d3f-bc9a-be6a7384b694,Forbes bar,bar,0.328,42.871123,74.591166,1
+e3d0541a-b3d7-4768-ae8e-5dda3b0bdea4,М&A showroom,womens_clothing_store,0.162,42.875368,74.581777,1
+e4d281bf-99fb-4443-879a-3e8e9a8b6906,Luxor Boutique,fashion_boutique,0.817,42.866971,74.602074,2
+e552006f-9c8f-4cb5-9f80-46aac1b09b83,Elegantka,womens_clothing_store,0.201,42.82922,74.61621,6
+e5f980ae-c339-436a-ab7c-374dc96a4628,Oops,clothing_store,0.338,42.857592,74.607725,1
+e73544ca-2ce2-497c-9265-c0aca13be122,Ademi Art Chapan,clothing_store,0.341,42.875882,74.614573,1
+e81655a8-7425-4e4d-ae8c-a2eec67d7ce9,Fashion Park,womens_clothing_store,0.537,42.855548,74.585191,1
+e94cfb06-41a8-4412-8bfc-860b75e97272,Bee • R Shop - Пивной Бар,beer_bar,0.562,42.8731,74.6003,394
+ea9668f4-30ae-48cd-b3e5-9251cc917184,chester_bishkek,pub,0.821,42.876554,74.597824,1
+eb245e6f-7686-4217-a9da-312fcf2627b2,barsuk,dance_club,0.188,42.877183,74.608809,1
+eba6f240-0e68-4ecf-be23-085fdceafc5b,PIVO,pub,0.77,42.873976,74.592825,1
+ec24d1be-ddf0-4e0d-9bf5-a51d36a210bd,Frankfurt.kg,clothing_store,0.847,42.87642,74.587405,1
+ec291716-9966-4291-81e4-6be357bb0a9b,"Mix Style - сеть магазинов одежды, обуви и т.д.",clothing_store,0.726,42.851182,74.50081,1
+ec85f19a-d157-4b11-81d9-4c1bfb417c50,LC Waikiki,clothing_store,0.808,42.874738,74.590411,1
+eccb4171-56a0-4ad7-a522-3b910ab5ea12,Pinta Pub Frunze,pub,0.929,42.881383,74.589433,1
+ed3497fc-85b6-496e-bd80-3bd5f42a4be4,kinobar,bar,0.489,42.87242,74.592314,1
+ed8cc288-1884-4226-bdf2-dabe815dfef0,Buena Vista Afro Cuban Pub,pub,0.787,42.82917,74.58436,4
+ee2dda83-58c4-4d01-a4a5-306a3e611725,Seven stars,dance_club,0.608,42.8292,74.62425,17
+ef36c74b-228a-4656-a830-f2dfb937a488,Azamat Cafe,dance_club,0.625,42.856582,74.61132,1
+ef50db71-c797-40a2-8223-aec42c500375,Owen Bishkek,clothing_store,0.718,42.870916,74.612719,1
+ef7dcc3a-16a7-4779-83cb-b9c7e8ad5f9e,dordoi.vostok.kg ,clothing_store,0.554,42.874687,74.599324,1
+efcb2708-d668-4adb-bac1-181950f69f2a,Nest Bar Kg,bar,0.95,42.87916,74.56239,2
+f069aad3-9e8a-49ef-82ad-4ae4ba4c85f2,Новая Капсула,womens_clothing_store,0.234,42.8731,74.6003,394
+f07bdba5-a1f5-47fd-ab77-81e9088fb3c5,Habibi Resto Club,bar,0.823,42.875586,74.607468,1
+f17c2854-e0e5-4548-b3dc-796545b90512,Пивной центр,beer_bar,0.585,42.881828,74.583435,72
+f27ce971-5937-4499-9cdb-867fad0ef829,Mongol bar,bar,0.87,42.87797,74.61047,1
+f2cd920c-87ae-4425-8bdd-02e90daae38f,Lirus.man,clothing_store,0.58,42.869125,74.610061,15
+f2ce429d-c9ec-449e-a2b5-37c7adb3c5df,Mekadi Kids,childrens_clothing_store,0.348,42.828719,74.584145,1
+f342250c-23ae-4f00-b123-1bfb0125ff4f,Seoul Plaza торговый центр,clothing_store,0.744,42.834329,74.619755,1
+f3a0f2ff-3689-4d15-94e8-119b2665d291,Mone,clothing_store,0.22,42.842431,74.618015,1
+f3e4a9c3-18fe-431e-9e02-7d5dad3e7539,Nike,clothing_store,0.8,42.855705,74.585159,2
+f45623f9-f0e7-460d-850f-90045d6d3119,SBbar Bishkek,bar,0.972,42.851973,74.611233,1
+f46a0731-2c23-4bb3-a427-ff0425693acf,DM team,clothing_store,0.384,42.85261,74.62885,4
+f46e6a0b-f428-48ad-85e1-44f3bacbb85e,Little Birds,bar,0.862,42.843013,74.622439,1
+f5ef8963-c22e-4bc1-a2c2-eb3aa99dd156,Детский мир,childrens_clothing_store,0.964,42.875744,74.618793,1
+f9cb2d42-3ad8-4fcd-ab38-8c57c4be058c,111 Bar,pub,0.79,42.81843,74.63033,1
+fa2f3bd7-8c61-4098-8f72-8ee66ca36b5b,Craft ЗАПАД,bar,0.805,42.87057,74.578832,1
+fa891d3d-a264-4aed-a771-e147ec681647,Temple_Bar_Bishkek,bar,0.566,42.875273,74.656888,21
+fb47c404-90a3-4e66-a47f-c55b7631f59e,Grand Persona,clothing_store,0.727,42.87553,74.62407,6
+fb5aab30-c3c4-4d7a-8d47-1d12bddc875c,Springfield,fashion_boutique,0.363,42.875035,74.59121,1
+fb5c8692-7cb6-43b0-9da1-3988c3f3e769,Тактика Оптом,mens_clothing_store,0.883,42.887719,74.661028,21
+fbdaad74-9ba8-430b-a54c-17e29f40f3c8,Mary Resto,bar,0.53,42.85736,74.607645,1
+fca171bb-53c6-49f7-aee7-7ffae5b8307e,12 Bar,bar,0.77,42.869307,74.603646,1
+fcce8e7d-0823-4a36-b432-64aec9a041fe,Ташрабат,childrens_clothing_store,0.939,42.856902,74.618145,1
+fda1040f-055c-4b11-b3d5-6165ca1bdf2b,K Channel Karaoke,bar,0.502,42.857422,74.598512,1
+fe28818d-8bdb-4f0c-a235-3ee2e8762350,ЕЛЕНА,womens_clothing_store,0.555,42.884487,74.603487,269
+febcf56f-ece4-4299-b2a2-709245d61494,ЕЛЕНА,womens_clothing_store,0.562,42.938329,74.614978,1

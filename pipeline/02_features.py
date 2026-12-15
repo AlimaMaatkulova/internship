@@ -5,15 +5,18 @@
 """
 import json
 import re
+from difflib import SequenceMatcher
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
+from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, box
 from shapely.ops import polygonize, unary_union
 
-from config import (AREA_MAX_DIST_M, AREA_NAME, AREA_NAMES, AREA_PATTERN, CELL_SIZE_M, CENTER_LAT, CENTER_LON, CRS_METERS, CRS_WEB,
-                    DATA, KONTUR_GPKG, OSM_FEATURES, PROCESSED, RAW)
+from config import (AREA_MAX_DIST_M, AREA_NAME, AREA_NAMES, AREA_PATTERN, BUILDINGS_CSV, CELL_SIZE_M, CENTER_LAT, CENTER_LON,
+                    CRS_METERS, CRS_WEB, DATA, KONTUR_GPKG, OSM_FEATURES, OVERTURE_CSV, OVERTURE_FEATURES,
+                    NEAR_FEATURES, OVERTURE_MIN_CONFIDENCE, NICHES, PROCESSED, RAW, SHOP_BUILDINGS)
 
 
 def read_osm(name: str) -> dict:
@@ -41,7 +44,7 @@ def osm_points(name: str) -> gpd.GeoDataFrame:
         if lat is None:
             continue
         tags = e.get("tags", {})
-        rows.append({"name": tags.get("name:ru") or tags.get("name"), "lat": lat, "lon": lon})
+        rows.append({"name": tags.get("name:ru") or tags.get("name") or tags.get("brand"), "lat": lat, "lon": lon})
     df = pd.DataFrame(rows, columns=["name", "lat", "lon"])
     return gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_WEB).to_crs(CRS_METERS)
 
@@ -56,6 +59,39 @@ def extra_points(feature: str) -> gpd.GeoDataFrame | None:
     if df.empty:
         return None
     return gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_WEB).to_crs(CRS_METERS)
+
+
+TRANSLIT = str.maketrans(dict(zip("абвгдеёзийклмнопрстуфхцыэ", "abvgdeeziiklmnoprstufhcye"))
+                         | {"ж": "zh", "ш": "sh", "ч": "ch", "я": "ya", "ю": "yu", "ь": "", "ъ": ""})
+
+
+def same_name(a, b) -> bool:
+    """«Бар Вестерн» и «Vestern Bar»-подобные пары: сравниваем транслитом, без пробелов и знаков."""
+    a, b = (re.sub(r"[^a-z0-9]", "", str(s).lower().translate(TRANSLIT)) for s in (a, b))
+    return bool(a and b) and SequenceMatcher(None, a, b).ratio() >= 0.7
+
+
+def overture_points(feature: str, known: gpd.GeoDataFrame) -> gpd.GeoDataFrame | None:
+    """Заведения из Overture, которых нет в OSM. Отбрасываем:
+    - сомнительные записи и «свалки», где на одну точку повешено 5 и больше мест;
+    - дубли OSM: ближе 50 м или похожее название в радиусе 400 м;
+    - повторы внутри самой Overture: похожее название в радиусе 1 км."""
+    if feature not in OVERTURE_FEATURES or not OVERTURE_CSV.exists():
+        return None
+    df = pd.read_csv(OVERTURE_CSV)
+    df = df[df["kind"].isin(OVERTURE_FEATURES[feature])
+            & (df["confidence"] >= OVERTURE_MIN_CONFIDENCE) & (df["same_point"] < 5)]
+    df = df.sort_values(["confidence", "id"], ascending=[False, True])
+    pts = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_WEB).to_crs(CRS_METERS)
+    kept = []
+    for row in pts.itertuples():
+        dist = known.distance(row.geometry)
+        if (dist < 50).any() or any(same_name(row.name, n) for n in known.loc[dist < 400, "name"].dropna()):
+            continue
+        if any(row.geometry.distance(k.geometry) < 1000 and same_name(row.name, k.name) for k in kept):
+            continue
+        kept.append(row)
+    return pts.loc[[k.Index for k in kept]] if kept else None
 
 
 def make_grid(boundary: gpd.GeoSeries) -> gpd.GeoDataFrame:
@@ -75,14 +111,49 @@ def make_grid(boundary: gpd.GeoSeries) -> gpd.GeoDataFrame:
     return grid
 
 
+def residential_floor_area(grid: gpd.GeoDataFrame) -> pd.Series:
+    """Жилая площадь (площадь дома × этажи) по квадратам. Этажность в OSM есть не у всех домов:
+    у частных домов считаем 1 этаж, у больших — медиану соседних многоэтажек в радиусе 500 м."""
+    df = pd.read_csv(BUILDINGS_CSV, keep_default_na=False, na_values={"levels": [""]})
+    b = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_WEB).to_crs(CRS_METERS)
+    b = gpd.sjoin(b, grid[["id", "geometry"]], predicate="within").reset_index(drop=True)
+    size, levels, kind = b["area"], b["levels"], b["building"]
+    houses = kind.isin(["house", "detached", "semidetached_house", "terrace", "bungalow", "hut", "ger"])
+    blocks = kind.isin(["apartments", "residential", "dormitory"])
+    unknown = kind.isin(["yes", ""])          # тип не указан: судим по размеру и этажам
+
+    xy = np.c_[b.geometry.x, b.geometry.y]
+    tall = levels.between(3, 30) & (size >= 300) & (blocks | unknown)
+    near = cKDTree(xy[tall]).query_ball_point(xy, 500)
+    tall_levels = levels[tall].to_numpy()
+    typical = pd.Series([np.median(tall_levels[i]) if len(i) >= 3 else np.nan for i in near], index=b.index)
+
+    floors = pd.Series(0.0, index=b.index)    # магазины, заводы, школы и т. д. остаются с нулём
+    floors[houses] = levels.fillna(1).clip(1, 3)
+    floors[blocks] = levels.fillna(typical).fillna(3)
+    small = unknown & size.between(25, 300)
+    floors[small] = levels.fillna(1).clip(1, 16)
+    large = unknown & (size > 300) & (size <= 4000)
+    floors[large] = levels.where(levels >= 3).fillna(typical.where(levels.isna())).fillna(0)
+    return (size * floors).groupby(b["id"]).sum()
+
+
 def add_population(grid: gpd.GeoDataFrame, boundary: gpd.GeoSeries) -> gpd.GeoDataFrame:
+    """Сколько всего жителей — берём из Kontur, а между квадратами делим по жилой площади домов.
+    Сам Kontur ставит в микрорайоны 4–12 и Асанбай по 100 человек на квадрат с девятиэтажками."""
     hexes = gpd.read_file(KONTUR_GPKG)[["population", "geometry"]].to_crs(CRS_METERS)
     hexes = hexes[hexes.intersects(boundary.iloc[0].buffer(CELL_SIZE_M))].copy()
     hexes["hex_area"] = hexes.area
     parts = gpd.overlay(hexes, grid[["id", "geometry"]], how="intersection", keep_geom_type=True)
     parts["population"] = parts["population"] * parts.area / parts["hex_area"]
     pop = parts.groupby("id")["population"].sum()
-    grid["population"] = grid["id"].map(pop).fillna(0).round().astype(int)
+    kontur = grid["id"].map(pop).fillna(0)
+    if BUILDINGS_CSV.exists():
+        floor = grid["id"].map(residential_floor_area(grid)).fillna(0)
+        print(f"   жилая площадь {floor.sum() / 1e6:.1f} км², на человека {floor.sum() / kontur.sum():.0f} м²")
+        grid["population"] = (floor / floor.sum() * kontur.sum()).round().astype(int)
+    else:
+        grid["population"] = kontur.round().astype(int)
 
     city_total = hexes[hexes.centroid.within(boundary.iloc[0])]["population"].sum()
     print(f"   население: в квадратах {grid['population'].sum():,.0f}, "
@@ -91,14 +162,19 @@ def add_population(grid: gpd.GeoDataFrame, boundary: gpd.GeoSeries) -> gpd.GeoDa
 
 
 def add_counts(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    places = []  # сами заведения ниш: сайт показывает их списком в карточке
     for feature in OSM_FEATURES:
-        pts = osm_points(feature)
-        extra = extra_points(feature)
-        if extra is not None:
-            pts = pd.concat([pts, extra[["name", "geometry"]]], ignore_index=True)
-        joined = gpd.sjoin(pts[["geometry"]], grid[["id", "geometry"]], predicate="within")
+        pts = osm_points(feature).assign(source="OpenStreetMap")
+        for source, extra in (("Overture", overture_points(feature, pts)), ("2ГИС", extra_points(feature))):
+            if extra is not None:
+                print(f"   {feature}: +{len(extra)} из {source}")
+                pts = pd.concat([pts, extra[["name", "lat", "lon", "geometry"]].assign(source=source)], ignore_index=True)
+        joined = gpd.sjoin(pts, grid[["id", "geometry"]], predicate="within")
+        if feature in NICHES:
+            places.append(joined[["id", "name", "lat", "lon", "source"]].assign(niche=feature))
         grid[feature] = grid["id"].map(joined.groupby("id").size()).fillna(0).astype(int)
         print(f"   {feature}: {grid[feature].sum()} в квадратах (всего найдено {len(pts)})")
+    pd.concat(places).to_csv(PROCESSED / "places.csv", index=False)
     return grid
 
 
@@ -108,6 +184,24 @@ def add_population_near(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
         sum(pop.get((c + dc, r + dr), 0) for dc in (-1, 0, 1) for dr in (-1, 0, 1) if dc or dr)
         for c, r in zip(grid["col"], grid["row"])
     ]
+    return grid
+
+
+def add_surroundings(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Окружение: что есть в 8 соседних квадратах, площадь торговых зданий и число многоэтажек."""
+    for feature in NEAR_FEATURES:
+        count = {(c, r): n for c, r, n in zip(grid["col"], grid["row"], grid[feature])}
+        grid[f"{feature}_near"] = [
+            sum(count.get((c + dc, r + dr), 0) for dc in (-1, 0, 1) for dr in (-1, 0, 1) if dc or dr)
+            for c, r in zip(grid["col"], grid["row"])
+        ]
+    df = pd.read_csv(BUILDINGS_CSV, keep_default_na=False, na_values={"levels": [""]})
+    b = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_WEB).to_crs(CRS_METERS)
+    b = gpd.sjoin(b, grid[["id", "geometry"]], predicate="within")
+    shops = b["area"].where(b["building"].isin(SHOP_BUILDINGS), 0).groupby(b["id"]).sum()
+    tall = ((b["levels"] >= 4) & (b["area"] >= 300)).groupby(b["id"]).sum()
+    grid["shop_area"] = grid["id"].map(shops).fillna(0)
+    grid["tall_buildings"] = grid["id"].map(tall).fillna(0).astype(int)
     return grid
 
 
@@ -195,6 +289,7 @@ if __name__ == "__main__":
     grid = add_population(grid, boundary)
     grid = add_counts(grid)
     grid = add_population_near(grid)
+    grid = add_surroundings(grid)
     grid = add_distance_and_district(grid)
     grid = add_rent(grid)
     grid = add_area_part(grid)

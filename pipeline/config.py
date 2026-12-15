@@ -40,20 +40,40 @@ OVERPASS_URLS = [
     "https://overpass.kumi.systems/api/interpreter",
 ]
 KONTUR_URL = ("https://geodata-eu-central-1-kontur-public.s3.amazonaws.com/"
-              "kontur_datasets/kontur_population_KG_20231101.gpkg.gz")
-KONTUR_GZ = RAW / "kontur_population_KG_20231101.gpkg.gz"
-KONTUR_GPKG = RAW / "kontur_population_KG_20231101.gpkg"
+              "kontur_datasets/kontur_population_KG_20261201.gpkg.gz")
+KONTUR_GZ = RAW / "kontur_population_KG_20261201.gpkg.gz"
+KONTUR_GPKG = RAW / "kontur_population_KG_20261201.gpkg"
+
+# Здания OpenStreetMap (готовая выгрузка HOT по стране, 90 МБ). Храним только Бишкек.
+# По ним делим жителей между квадратами: в Kontur микрорайоны почти пустые.
+BUILDINGS_URL = ("https://production-raw-data-api.s3.amazonaws.com/"
+                 "ISO3/KGZ/_layers/osm/buildings.parquet")
+BUILDINGS_CSV = RAW / "osm_buildings.csv.gz"
+
+# Overture Maps Places: бары и магазины одежды, которых нет в OpenStreetMap.
+# Аптеки не берём: в OSM их 328, а в Overture 41 и много мусора.
+OVERTURE_URL = "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=places/type=place/*"
+OVERTURE_CSV = RAW / "overture_places.csv"
+OVERTURE_MIN_CONFIDENCE = 0.7
+OVERTURE_FEATURES = {
+    "bar": ["bar", "pub", "beer_bar", "wine_bar", "cocktail_bar", "dance_club"],
+    "clothes": ["clothing_store", "womens_clothing_store", "mens_clothing_store",
+                "childrens_clothing_store", "fashion_boutique", "designer_clothing", "lingerie_store"],
+}
+BBOX = (74.40, 42.75, 74.80, 43.00)      # запад, юг, восток, север: с запасом вокруг города
 
 # Признак -> фильтры Overpass (nwr = точки, линии и полигоны).
 OSM_FEATURES = {
     # ниши
     "pharmacy":     ['["amenity"="pharmacy"]'],
     "clothes":      ['["shop"~"^(clothes|boutique)$"]'],
-    "bar":          ['["amenity"~"^(bar|pub)$"]'],
+    "bar":          ['["amenity"~"^(bar|pub|nightclub)$"]'],
     # окружение
     "coffee":       ['["amenity"="cafe"]'],
     "grocery":      ['["shop"~"^(supermarket|convenience|grocery)$"]'],
     "malls":        ['["shop"~"^(mall|department_store)$"]'],
+    "markets":      ['["amenity"="marketplace"]'],
+    "restaurants":  ['["amenity"="restaurant"]'],
     "stops":        ['["highway"="bus_stop"]'],
     "schools":      ['["amenity"="school"]'],
     "universities": ['["amenity"~"^(university|college)$"]'],
@@ -67,13 +87,27 @@ NICHES = ["pharmacy", "clothes", "bar"]
 # Кафе, продуктовые и ТЦ больше не ниши, но хорошо показывают оживлённые улицы.
 BASE = ["population", "population_near", "stops", "schools",
         "universities", "hospitals", "offices", "dist_center_km",
-        "malls", "coffee", "grocery"]
-# Запасной набор признаков, если модель хуже среднего (раздел 7 описания).
-REDUCED = ["population", "stops", "dist_center_km"]
+        "malls", "markets", "coffee", "restaurants", "grocery",
+        "restaurants_near", "coffee_near", "stops_near", "offices_near",
+        "shop_area", "tall_buildings"]
+# Что ещё считаем в 8 соседних квадратах. Саму нишу сюда добавлять нельзя: модель подсмотрит ответ.
+NEAR_FEATURES = ["restaurants", "coffee", "stops", "offices"]
+SHOP_BUILDINGS = ["retail", "commercial", "supermarket", "kiosk", "mall", "shop", "hotel", "office"]
+# Сила регуляризации регрессии: 0.1 лучше 0.03, 0.3 и 1.0 в среднем по нишам.
+ALPHA = 0.1
+# Прогноз = среднее по стольким разбиениям города: топ-5 меньше зависит от случайного разбиения.
+N_SPLITS = 16
+# «Ниша занята»: заведений больше ожидаемого хотя бы на столько.
+CROWDED_GAP = 0.5
 
 # Важные объекты для плюса «Важных объектов рядом: N».
 ANCHORS = {
     "pharmacy": ["hospitals"],
-    "clothes": ["malls"],
-    "bar": ["universities", "offices"],
+    "clothes": ["malls", "markets"],
+    "bar": ["restaurants"],
+}
+ANCHOR_TEXT = {
+    "pharmacy": "Рядом больниц и клиник",
+    "clothes": "Рядом ТЦ и рынков",
+    "bar": "Рядом ресторанов",
 }

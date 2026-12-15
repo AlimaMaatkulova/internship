@@ -1,4 +1,4 @@
-"""Задача №11: выгрузка файлов для сайта — cells.geojson и metrics.json.
+"""Задача №11: выгрузка файлов для сайта — cells.geojson, metrics.json и places.json.
 
 Формат — договор с фронтендом (раздел 8 описания). Меняем только вместе!
 Плюсы и минусы собираем по шаблонам, без ИИ:
@@ -12,7 +12,7 @@ from datetime import date
 import geopandas as gpd
 import pandas as pd
 
-from config import ANCHORS, CRS_WEB, MIN_POPULATION, NICHES, PROCESSED, WEB_DATA
+from config import ANCHOR_TEXT, ANCHORS, CRS_WEB, MIN_POPULATION, NICHES, PROCESSED, WEB_DATA
 
 
 def none_if_nan(v):
@@ -40,7 +40,7 @@ def pros_cons(cell: dict, niche: str, q: dict) -> tuple[list[str], list[str]]:
     if is_high(gap, q[f"{niche}_gap"]) and gap > 0:
         pros.append("Заведений меньше, чем в похожих местах")
     if anchors > 0 and is_high(anchors, q[f"{niche}_anchors"]):
-        pros.append(f"Важных объектов рядом: {anchors}")
+        pros.append(f"{ANCHOR_TEXT[niche]}: {anchors}")
     if is_high(cell["population"], q["population"]):
         pros.append("Много жителей")
     if cell["stops"] > 0 and is_high(cell["stops"], q["stops"]):
@@ -96,6 +96,8 @@ if __name__ == "__main__":
             props.update({
                 f"{niche}_score": None if score is None else int(score),
                 f"{niche}_rank": None if rank is None else int(rank),
+                f"{niche}_crowded": bool(cell[f"{niche}_crowded"]),
+                f"{niche}_crowded_rank": None if cell[f"{niche}_crowded_rank"] is None else int(cell[f"{niche}_crowded_rank"]),
                 f"{niche}_expected": None if expected is None else round(float(expected), 1),
                 f"{niche}_actual": int(cell[niche]),
                 f"{niche}_anchors": int(cell[f"{niche}_anchors"]),
@@ -109,6 +111,15 @@ if __name__ == "__main__":
 
     geojson = {"type": "FeatureCollection", "features": features}
     (WEB_DATA / "cells.geojson").write_text(json.dumps(geojson, ensure_ascii=False), encoding="utf-8")
+
+    # Заведения по квадратам: {id квадрата: {ниша: [{name, lat, lon, source}]}}
+    places = pd.read_csv(PROCESSED / "places.csv", keep_default_na=False)
+    places = places[places["id"].isin(set(grid["id"]))].sort_values(["id", "niche", "name", "lat"])
+    by_cell = {}
+    for p in places.itertuples():
+        by_cell.setdefault(p.id, {}).setdefault(p.niche, []).append(
+            {"name": p.name or None, "lat": round(p.lat, 6), "lon": round(p.lon, 6), "source": p.source})
+    (WEB_DATA / "places.json").write_text(json.dumps(by_cell, ensure_ascii=False), encoding="utf-8")
 
     report = json.loads((PROCESSED / "model_report.json").read_text(encoding="utf-8"))
     metrics = {"generated_at": date.today().isoformat(),

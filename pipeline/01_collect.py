@@ -3,7 +3,9 @@
 - граница Бишкека (OpenStreetMap, relation 8493930);
 - заведения, остановки, школы и т. д. (OpenStreetMap через Overpass API);
 - названия микрорайонов (OpenStreetMap);
-- население (Kontur Population, шестиугольники 400 м).
+- население (Kontur Population, шестиугольники 400 м);
+- здания с этажностью (OpenStreetMap, выгрузка HOT);
+- бары и магазины одежды, которых нет в OSM (Overture Maps Places).
 
 Уже скачанные файлы не качаем повторно: если Overpass лежит, работаем с ними.
 Чтобы обновить данные, удалите нужный файл из data/raw/ и запустите снова.
@@ -16,8 +18,9 @@ import time
 
 import requests
 
-from config import (CITY_RELATION_ID, DISTRICT_FILTER, KONTUR_GPKG, KONTUR_GZ,
-                    KONTUR_URL, OSM_FEATURES, OVERPASS_URLS, RAW)
+from config import (BBOX, BUILDINGS_CSV, BUILDINGS_URL, CITY_RELATION_ID, DISTRICT_FILTER,
+                    KONTUR_GPKG, KONTUR_GZ, KONTUR_URL, OSM_FEATURES, OVERPASS_URLS, OVERTURE_CSV,
+                    OVERTURE_FEATURES, OVERTURE_URL, RAW)
 
 HEADERS = {"User-Agent": "bishkek-business-map-hackathon/1.0"}
 AREA_ID = 3_600_000_000 + CITY_RELATION_ID  # так Overpass называет область из relation
@@ -77,7 +80,59 @@ def collect_kontur() -> None:
     print(f"✓ {KONTUR_GPKG.name}")
 
 
+def collect_buildings() -> None:
+    """Здания Бишкека: координаты центра, площадь, тип и этажность."""
+    if BUILDINGS_CSV.exists():
+        print(f"✓ {BUILDINGS_CSV.name} уже есть")
+        return
+    import duckdb
+    country = RAW / "kgz_buildings.parquet"  # 90 МБ, после обрезки удаляем
+    print("→ скачиваю здания …")
+    with requests.get(BUILDINGS_URL, headers=HEADERS, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(country, "wb") as f:
+            shutil.copyfileobj(r.raw, f)
+    west, south, east, north = BBOX
+    con = duckdb.connect()
+    con.execute("install spatial; load spatial; set geometry_always_xy = true")
+    con.execute(f"""
+        copy (select round(st_x(st_centroid(geom)), 6) lon, round(st_y(st_centroid(geom)), 6) lat,
+                     round(st_area_spheroid(geom)) area,
+                     trim(building) building, try_cast(building_levels as double) levels
+              from '{country.as_posix()}'
+              where bbox.xmin between {west} and {east} and bbox.ymin between {south} and {north}
+              order by id)
+        to '{BUILDINGS_CSV.as_posix()}' (header, compression gzip)""")
+    con.close()
+    country.unlink()
+    print(f"✓ {BUILDINGS_CSV.name}")
+
+
+def collect_overture() -> None:
+    if OVERTURE_CSV.exists():
+        print(f"✓ {OVERTURE_CSV.name} уже есть")
+        return
+    import duckdb
+    print("→ скачиваю Overture Places …")
+    west, south, east, north = BBOX
+    kinds = ", ".join(f"'{k}'" for kinds in OVERTURE_FEATURES.values() for k in kinds)
+    con = duckdb.connect()
+    con.execute("install httpfs; load httpfs; install spatial; load spatial; set s3_region = 'us-west-2'")
+    con.execute(f"""
+        copy (with p as (
+                  select id, names."primary" as name, taxonomy."primary" as kind, round(confidence, 3) confidence,
+                         round(st_y(geometry), 6) lat, round(st_x(geometry), 6) lon,
+                         count(*) over (partition by geometry) as same_point
+                  from read_parquet('{OVERTURE_URL}')
+                  where bbox.xmin between {west} and {east} and bbox.ymin between {south} and {north})
+              select * from p where kind in ({kinds}) order by id)
+        to '{OVERTURE_CSV.as_posix()}' (header)""")
+    print(f"✓ {OVERTURE_CSV.name}")
+
+
 if __name__ == "__main__":
     collect_osm()
     collect_kontur()
+    collect_buildings()
+    collect_overture()
     print("Готово: исходные данные в data/raw/")

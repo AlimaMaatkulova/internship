@@ -70,6 +70,8 @@ for row in range(ROWS):
             props.update({
                 f"{niche}_score": score,
                 f"{niche}_rank": rank,
+                f"{niche}_crowded": not gray and actual - expected >= 0.5,
+                f"{niche}_crowded_rank": None,
                 f"{niche}_expected": expected,
                 f"{niche}_actual": actual,
                 f"{niche}_anchors": anchors,
