@@ -4,6 +4,7 @@
 Запуск: python pipeline/02_features.py
 """
 import json
+import re
 
 import geopandas as gpd
 import numpy as np
@@ -11,7 +12,7 @@ import pandas as pd
 from shapely.geometry import LineString, Point, box
 from shapely.ops import polygonize, unary_union
 
-from config import (AREA_BBOX, AREA_PARTS, CELL_SIZE_M, CENTER_LAT, CENTER_LON, CRS_METERS, CRS_WEB,
+from config import (AREA_MAX_DIST_M, AREA_NAME, AREA_PATTERN, CELL_SIZE_M, CENTER_LAT, CENTER_LON, CRS_METERS, CRS_WEB,
                     DATA, KONTUR_GPKG, OSM_FEATURES, PROCESSED, RAW)
 
 
@@ -119,24 +120,38 @@ def add_distance_and_district(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     if overrides.exists():
         fix = pd.read_csv(overrides).dropna()
         places["name"] = places["name"].replace(dict(zip(fix["name"], fix["name_fixed"])))
+    is_micro = places["name"].str.contains(AREA_PATTERN, case=False, regex=True)
+    places["is_micro"] = is_micro
+    places.loc[is_micro, "name"] = places.loc[is_micro, "name"].map(microdistrict_name)
     centroids = gpd.GeoDataFrame(grid[["id"]], geometry=grid.geometry.centroid, crs=CRS_METERS)
-    nearest = gpd.sjoin_nearest(centroids, places[["name", "geometry"]]).drop_duplicates("id")
-    grid["district"] = grid["id"].map(nearest.set_index("id")["name"])
+    nearest = gpd.sjoin_nearest(centroids, places[["name", "is_micro", "geometry"]],
+                                distance_col="dist").drop_duplicates("id").set_index("id")
+    grid["district"] = grid["id"].map(nearest["name"])
+    grid["district_is_micro"] = grid["id"].map(nearest["is_micro"]).astype(bool)
+    grid["district_dist"] = grid["id"].map(nearest["dist"])
     return grid
 
 
+def microdistrict_name(name: str) -> str:
+    """Одно название вместо разных вариантов из OSM:
+    «9 кичирайону», «9-й микрорайон» -> «9-й микрорайон»;
+    «Джал-23 микрорайон», «микрорайон Джал-15» -> «мкр Джал-23», «мкр Джал-15»."""
+    s = re.sub(r"(?i)микрорайон|кичи\s*райо\w*|кичирайо\w*", " ", name)
+    s = re.sub(r"\s+", " ", s).strip(" -")
+    number = re.match(r"^(\d+)", s)
+    if number:
+        return f"{number.group(1)}-й микрорайон"
+    s = re.sub(r"(\D)\s+(\d)", r"\1-\2", s)  # «Аламедин 1» -> «Аламедин-1»
+    return f"мкр {s}"
+
+
 def add_area_part(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    """area_part: «Нижний/Средний/Верхний Джал» для квадратов района, иначе пусто."""
-    centers = grid.geometry.centroid.to_crs(CRS_WEB)
-    south, west, north, east = AREA_BBOX
-    parts = []
-    for p in centers:
-        part = None
-        if south <= p.y <= north and west <= p.x <= east:
-            part = next(name for name, min_lat in AREA_PARTS if p.y >= min_lat)
-        parts.append(part)
-    grid["area_part"] = parts
-    print(f"   район: {grid['area_part'].value_counts().to_dict()}")
+    """area_part: название микрорайона для квадратов района, иначе пусто."""
+    in_area = grid["district_is_micro"] & (grid["district_dist"] <= AREA_MAX_DIST_M)
+    grid["area_part"] = grid["district"].where(in_area)
+    grid = grid.drop(columns=["district_is_micro", "district_dist"])
+    counts = grid["area_part"].value_counts()
+    print(f"   {AREA_NAME}: {in_area.sum()} квадратов в {len(counts)} микрорайонах: {counts.to_dict()}")
     return grid
 
 

@@ -66,12 +66,12 @@ if __name__ == "__main__":
     for niche in NICHES:
         grid[f"{niche}_anchors"] = grid[ANCHORS[niche]].sum(axis=1)
 
-    # На сайт идёт только район (Верхний/Средний/Нижний Джал), микрорайон = часть Джала
+    # На сайт идут только квадраты микрорайонов, в district — название микрорайона
     grid = grid[grid["area_part"].notna()].copy()
     grid["district"] = grid["area_part"]
 
     # Квартили считаем по оцениваемым квадратам района (≥300 жителей):
-    # «Много жителей» значит «больше, чем в большинстве квадратов Джала»
+    # «Много жителей» значит «больше, чем в большинстве квадратов микрорайонов»
     rated = grid[grid["population"] >= MIN_POPULATION]
     q = {c: quartiles(rated[c]) for c in ["population", "stops", "rent_per_m2"]}
     for niche in NICHES:
