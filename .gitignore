@@ -1,7 +1,0 @@
-.venv/
-__pycache__/
-data/processed/
-data/raw/*.gpkg
-node_modules/
-dist/
-.idea/

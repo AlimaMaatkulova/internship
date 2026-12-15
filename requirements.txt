@@ -1,8 +1,0 @@
-requests
-pandas
-numpy
-scikit-learn
-geopandas
-pyogrio
-shapely
-pyproj
