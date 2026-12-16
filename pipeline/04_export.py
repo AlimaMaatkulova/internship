@@ -36,6 +36,8 @@ def pros_cons(cell: dict, niche: str, q: dict) -> tuple[list[str], list[str]]:
     if cell[f"{niche}_score"] is None:
         return [], []  # серый квадрат: оценку не даём, плюсы не придумываем
     gap, anchors, rent = cell[f"{niche}_gap"], cell[f"{niche}_anchors"], cell["rent_per_m2"]
+    if cell["rent_is_estimate"]:
+        rent = None  # рядом мало объявлений: число показываем, но выводов не делаем
     pros, cons = [], []
     if is_high(gap, q[f"{niche}_gap"]) and gap > 0:
         pros.append("Заведений меньше, чем в похожих местах")
@@ -50,12 +52,12 @@ def pros_cons(cell: dict, niche: str, q: dict) -> tuple[list[str], list[str]]:
 
     if is_low(gap, q[f"{niche}_gap"]) and gap < 0:
         cons.append("Заведений больше, чем в похожих местах")
-    if is_high(rent, q["rent_per_m2"]):
-        cons.append("Аренда выше средней")
     if is_low(cell["population"], q["population"]):
         cons.append("Мало жителей")
     if is_low(cell["stops"], q["stops"]):
         cons.append("Мало остановок")
+    if is_high(rent, q["rent_per_m2"]):
+        cons.append("Аренда выше средней")
     return pros[:2], cons[:1]
 
 

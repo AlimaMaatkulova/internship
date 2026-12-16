@@ -71,7 +71,7 @@ export default function AboutModal({ niche, metrics, hasRent, onClose }) {
               <strong>Kontur Population</strong> — сколько всего людей живёт в городе, данные 2026 года.{' '}{' '}
               <a href="https://data.humdata.org/dataset/kontur-population-dataset" target="_blank" rel="noreferrer">data.humdata.org</a>
             </li>
-            {hasRent && <li><strong>Объявления аренды</strong> — средняя цена за м² по зонам города</li>}
+            {hasRent && <li><strong>Lalafo</strong> — объявления об аренде магазинов и кафе. Показываем середину цен рядом, на оценку аренда не влияет</li>}
           </ul>
         </Section>
 

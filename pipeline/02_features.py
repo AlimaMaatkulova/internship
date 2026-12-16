@@ -16,7 +16,8 @@ from shapely.ops import polygonize, unary_union
 
 from config import (AREA_MAX_DIST_M, AREA_NAME, AREA_NAMES, AREA_PATTERN, BUILDINGS_CSV, CELL_SIZE_M, CENTER_LAT, CENTER_LON,
                     CRS_METERS, CRS_WEB, DATA, KONTUR_GPKG, OSM_FEATURES, OVERTURE_CSV, OVERTURE_FEATURES,
-                    NEAR_FEATURES, OVERTURE_MIN_CONFIDENCE, NICHES, PROCESSED, RAW, SHOP_BUILDINGS)
+                    NEAR_FEATURES, OVERTURE_MIN_CONFIDENCE, NICHES, PROCESSED, RAW, RENT_MIN_ADS, RENT_RADIUS_FAR_M,
+                    RENT_RADIUS_M, SHOP_BUILDINGS)
 
 
 def read_osm(name: str) -> dict:
@@ -252,32 +253,39 @@ def add_area_part(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 
 def add_rent(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    """Медиана аренды ближайшей зоны. Аренда только для карточки, на оценку не влияет."""
+    """Медиана аренды по объявлениям рядом с квадратом. Только для карточки, на оценку не влияет.
+    Если объявлений мало, оставляем пусто: сайт прячет строку."""
     grid["rent_per_m2"] = np.nan
     grid["rent_is_estimate"] = False
     rent_path, zones_path = DATA / "rent.csv", DATA / "zones.csv"
-    if not (rent_path.exists() and zones_path.exists()):
+    if not rent_path.exists():
         return grid
-    rent, zones = pd.read_csv(rent_path), pd.read_csv(zones_path)
-    if rent.empty or zones.empty:
+    rent = pd.read_csv(rent_path)
+    if rent.empty:
         print("   аренда: rent.csv пустой, поле rent_per_m2 будет null")
         return grid
-    price = rent["price_per_m2"].fillna(rent["price_month"] / rent["area_m2"])
-    median = price.groupby(rent["zone"]).median()
-    zones = gpd.GeoDataFrame(zones, geometry=gpd.points_from_xy(zones.lon, zones.lat), crs=CRS_WEB).to_crs(CRS_METERS)
-    zones["median"] = zones["zone"].map(median)
-
-    centroids = grid.geometry.centroid
-    values, estimates = [], []
-    for pt in centroids:
-        order = zones.assign(d=zones.distance(pt)).sort_values("d")
-        with_data = order.dropna(subset=["median"])
-        if with_data.empty:
-            values.append(np.nan); estimates.append(False); continue
-        values.append(round(with_data.iloc[0]["median"]))
-        estimates.append(with_data.index[0] != order.index[0])  # ближайшая зона без объявлений
-    grid["rent_per_m2"], grid["rent_is_estimate"] = values, estimates
-    print(f"   аренда: медианы по зонам {median.round().to_dict()}")
+    # Строкам без координат (внесены вручную) ставим центр зоны
+    for col in ("lat", "lon"):
+        if col not in rent:
+            rent[col] = np.nan
+        if zones_path.exists():
+            zones = pd.read_csv(zones_path).drop_duplicates("zone").set_index("zone")
+            rent[col] = rent[col].fillna(rent["zone"].map(zones[col]))
+    rent["price"] = rent["price_per_m2"].fillna(rent["price_month"] / rent["area_m2"])
+    rent = rent.dropna(subset=["lat", "lon", "price"])
+    pts = gpd.GeoSeries(gpd.points_from_xy(rent.lon, rent.lat), crs=CRS_WEB).to_crs(CRS_METERS)
+    tree = cKDTree(np.c_[pts.x, pts.y])
+    centers = grid.geometry.centroid
+    price = rent["price"].to_numpy()
+    # Сначала ищем в 1 км, если объявлений мало — в 1,5 км и помечаем как примерную
+    for radius, estimate in ((RENT_RADIUS_M, False), (RENT_RADIUS_FAR_M, True)):
+        for i, near in zip(grid.index, tree.query_ball_point(np.c_[centers.x, centers.y], radius)):
+            if pd.isna(grid.at[i, "rent_per_m2"]) and len(near) >= RENT_MIN_ADS:
+                grid.at[i, "rent_per_m2"] = round(np.median(price[near]) / 100) * 100
+                grid.at[i, "rent_is_estimate"] = estimate
+    shown = grid[grid["area_part"].notna()]
+    print(f"   аренда: {len(rent)} объявлений, медиана {np.median(price):.0f} сом/м², "
+          f"есть у {shown['rent_per_m2'].notna().sum()} из {len(shown)} квадратов микрорайонов")
     return grid
 
 
@@ -291,8 +299,8 @@ if __name__ == "__main__":
     grid = add_population_near(grid)
     grid = add_surroundings(grid)
     grid = add_distance_and_district(grid)
-    grid = add_rent(grid)
     grid = add_area_part(grid)
+    grid = add_rent(grid)
     out = PROCESSED / "cells_features.gpkg"
     grid.to_file(out, driver="GPKG")
     print(f"Готово: {len(grid)} квадратов, из них ≥300 жителей: {(grid['population'] >= 300).sum()} -> {out}")

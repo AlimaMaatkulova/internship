@@ -119,8 +119,8 @@ export default function CellCard({ cell, niche, places, onBack }) {
             <Metric icon={Bus} label="Остановки">{cell.stops}</Metric>
             <Metric icon={Landmark} label={niche.anchorsLabel}>{get('anchors')}</Metric>
             {cell.rent_per_m2 != null && (
-              <Metric icon={Banknote} label="Средняя аренда">
-                {cell.rent_is_estimate && 'примерно '}{formatNumber(cell.rent_per_m2)} сом/м²
+              <Metric icon={Banknote} label="Аренда рядом">
+                {cell.rent_is_estimate ? 'примерно ' : '≈ '}{formatNumber(cell.rent_per_m2)} сом/м²
               </Metric>
             )}
           </dl>
