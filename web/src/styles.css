@@ -98,6 +98,7 @@ h1 { margin: 14px 0 10px; }
 .compare.crowded { background: var(--orange-wash); }
 .compare > .pips { gap: 5px; padding: 8px 0 2px; }
 .compare > .pips i { width: 13px; height: 13px; }
+.compare .near { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-2); }
 .places { margin-top: 10px; }
 .places summary { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-weight: 600; color: var(--green); cursor: pointer; list-style: none; }
 .places summary::-webkit-details-marker { display: none; }
@@ -211,3 +212,4 @@ h1 { margin: 14px 0 10px; }
   *, *::before, *::after { transition: none !important; }
   .spinner { animation-duration: 3s; }
 }
+.metrics .audience dd small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-2); }

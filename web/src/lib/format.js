@@ -34,6 +34,30 @@ export function usualPhrase(expected, actual, words) {
 }
 
 export function scoreText(score) {
-  if (score >= 100) return 'Свободная ниша здесь больше, чем в любом другом квадрате микрорайонов';
-  return `Свободная ниша здесь больше, чем примерно у ${score}% квадратов микрорайонов`;
+  if (score >= 100) return 'Свободная ниша здесь и рядом больше, чем в любом другом квадрате микрорайонов';
+  return `Свободная ниша здесь и рядом больше, чем примерно у ${score}% квадратов микрорайонов`;
+}
+
+const AUDIENCE_TITLES = {
+  youth: 'Студенты и молодёжь',
+  families: 'Семьи с детьми',
+  mixed: 'Студенты и семьи с детьми',
+};
+
+/** «Аудитория рядом»: не возраст жителей, а что стоит в квадрате и 8 соседних.
+ *  Возвращает { title, detail }: detail — на чём основан вывод. */
+export function audienceText(cell) {
+  const youth = cell.audience_universities + cell.audience_dormitories;
+  const families = cell.audience_schools + cell.audience_kindergartens;
+  const parts = [];
+  if (cell.audience === 'youth' || cell.audience === 'mixed') {
+    parts.push(`вузов и колледжей ${cell.audience_universities}, общежитий ${cell.audience_dormitories}`);
+  }
+  if (cell.audience === 'families' || cell.audience === 'mixed') {
+    parts.push(`школ ${cell.audience_schools}, детсадов ${cell.audience_kindergartens}`);
+  }
+  if (!parts.length) {
+    return { title: 'Без явного перевеса', detail: `вузов и общежитий ${youth}, школ и детсадов ${families}` };
+  }
+  return { title: AUDIENCE_TITLES[cell.audience], detail: parts.join('; ') };
 }

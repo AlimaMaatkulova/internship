@@ -43,6 +43,11 @@ for row in range(ROWS):
             "stops": stops,
             "rent_per_m2": rent,
             "rent_is_estimate": rent is not None and random.random() < 0.3,
+            "audience": random.choice([None, None, "youth", "families", "mixed"]),
+            "audience_universities": random.randint(0, 6),
+            "audience_dormitories": random.randint(0, 2),
+            "audience_schools": random.randint(0, 10),
+            "audience_kindergartens": random.randint(0, 5),
         }
         gray = population < 300
         for niche in NICHES:
@@ -58,7 +63,7 @@ for row in range(ROWS):
             pros, cons = [], []
             if not gray:
                 if rank or (expected or 0) > actual + 1:
-                    pros.append("Заведений меньше, чем в похожих местах")
+                    pros.append("Рядом заведений меньше, чем в похожих местах")
                 if stops >= 4:
                     pros.append(f"Рядом остановок: {stops}")
                 if anchors >= 3:
@@ -74,6 +79,8 @@ for row in range(ROWS):
                 f"{niche}_crowded_rank": None,
                 f"{niche}_expected": expected,
                 f"{niche}_actual": actual,
+                f"{niche}_near_expected": None if gray else round(random.uniform(2, 15), 1),
+                f"{niche}_near_actual": None if gray else random.randint(0, 15),
                 f"{niche}_anchors": anchors,
                 f"{niche}_pros": pros[:2],
                 f"{niche}_cons": cons[:1],

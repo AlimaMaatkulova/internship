@@ -12,7 +12,8 @@ from datetime import date
 import geopandas as gpd
 import pandas as pd
 
-from config import ANCHOR_TEXT, ANCHORS, CRS_WEB, MIN_POPULATION, NICHES, PROCESSED, WEB_DATA
+from config import (ANCHOR_TEXT, ANCHORS, AUDIENCE_FAMILY_MIN, AUDIENCE_FIT, AUDIENCE_YOUTH_MIN, CRS_WEB,
+                    MIN_POPULATION, NICHES, PROCESSED, WEB_DATA)
 
 
 def none_if_nan(v):
@@ -32,6 +33,37 @@ def is_low(v, q):
     return v is not None and v <= q[0] and v < q[1]
 
 
+AUDIENCE_COUNTS = {"universities": "audience_universities", "dormitories": "audience_dormitories",
+                   "schools": "audience_schools", "kindergartens": "audience_kindergartens"}
+
+
+def add_audience(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Кто рядом: считаем вузы, общежития, школы и детсады в квадрате и 8 соседних (по всей сетке).
+    Это не возраст жителей, а примерная подсказка: таких данных по квадратам нет."""
+    window = [(dc, dr) for dc in (-1, 0, 1) for dr in (-1, 0, 1)]
+    for feature, field in AUDIENCE_COUNTS.items():
+        count = dict(zip(zip(grid["col"], grid["row"]), grid[feature]))
+        grid[field] = [sum(count.get((c + dc, r + dr), 0) for dc, dr in window)
+                       for c, r in zip(grid["col"], grid["row"])]
+    youth = grid["audience_universities"] + grid["audience_dormitories"] >= AUDIENCE_YOUTH_MIN
+    families = grid["audience_schools"] + grid["audience_kindergartens"] >= AUDIENCE_FAMILY_MIN
+    grid["audience"] = None
+    grid.loc[youth, "audience"] = "youth"
+    grid.loc[families, "audience"] = "families"
+    grid.loc[youth & families, "audience"] = "mixed"
+    return grid
+
+
+def audience_pro(cell: dict, niche: str) -> str | None:
+    """Плюс, если аудитория рядом подходит нише: бару — студенты, аптеке — семьи с детьми."""
+    want = AUDIENCE_FIT.get(niche)
+    if want is None or cell["audience"] not in (want, "mixed"):
+        return None
+    if want == "youth":
+        return f"Рядом студенты: вузов и общежитий {cell['audience_universities'] + cell['audience_dormitories']}"
+    return f"Рядом семьи с детьми: школ и детсадов {cell['audience_schools'] + cell['audience_kindergartens']}"
+
+
 def pros_cons(cell: dict, niche: str, q: dict) -> tuple[list[str], list[str]]:
     if cell[f"{niche}_score"] is None:
         return [], []  # серый квадрат: оценку не даём, плюсы не придумываем
@@ -40,7 +72,9 @@ def pros_cons(cell: dict, niche: str, q: dict) -> tuple[list[str], list[str]]:
         rent = None  # рядом мало объявлений: число показываем, но выводов не делаем
     pros, cons = [], []
     if is_high(gap, q[f"{niche}_gap"]) and gap > 0:
-        pros.append("Заведений меньше, чем в похожих местах")
+        pros.append("Рядом заведений меньше, чем в похожих местах")
+    if fit := audience_pro(cell, niche):
+        pros.append(fit)
     if anchors > 0 and is_high(anchors, q[f"{niche}_anchors"]):
         pros.append(f"{ANCHOR_TEXT[niche]}: {anchors}")
     if is_high(cell["population"], q["population"]):
@@ -51,7 +85,7 @@ def pros_cons(cell: dict, niche: str, q: dict) -> tuple[list[str], list[str]]:
         pros.append("Аренда ниже средней")
 
     if is_low(gap, q[f"{niche}_gap"]) and gap < 0:
-        cons.append("Заведений больше, чем в похожих местах")
+        cons.append("Рядом заведений больше, чем в похожих местах")
     if is_low(cell["population"], q["population"]):
         cons.append("Мало жителей")
     if is_low(cell["stops"], q["stops"]):
@@ -67,6 +101,7 @@ if __name__ == "__main__":
     grid = grid.merge(scores, on="id", how="left")
     for niche in NICHES:
         grid[f"{niche}_anchors"] = grid[ANCHORS[niche]].sum(axis=1)
+    grid = add_audience(grid)  # до отбора района: соседи бывают и за его границей
 
     # На сайт идут только квадраты микрорайонов, в district — название микрорайона
     grid = grid[grid["area_part"].notna()].copy()
@@ -91,6 +126,8 @@ if __name__ == "__main__":
             "stops": int(cell["stops"]),
             "rent_per_m2": None if cell["rent_per_m2"] is None else int(cell["rent_per_m2"]),
             "rent_is_estimate": bool(cell["rent_is_estimate"]),
+            "audience": cell["audience"],
+            **{field: int(cell[field]) for field in AUDIENCE_COUNTS.values()},
         }
         for niche in NICHES:
             score, rank, expected = cell[f"{niche}_score"], cell[f"{niche}_rank"], cell[f"{niche}_expected"]
@@ -102,6 +139,9 @@ if __name__ == "__main__":
                 f"{niche}_crowded_rank": None if cell[f"{niche}_crowded_rank"] is None else int(cell[f"{niche}_crowded_rank"]),
                 f"{niche}_expected": None if expected is None else round(float(expected), 1),
                 f"{niche}_actual": int(cell[niche]),
+                # Те же числа по 8 соседним квадратам: оценка учитывает и их
+                f"{niche}_near_expected": None if score is None else round(float(cell[f"{niche}_expected_near"]), 1),
+                f"{niche}_near_actual": None if score is None else int(cell[f"{niche}_actual_near"]),
                 f"{niche}_anchors": int(cell[f"{niche}_anchors"]),
                 f"{niche}_pros": pros,
                 f"{niche}_cons": cons,
@@ -137,4 +177,5 @@ if __name__ == "__main__":
         print(f"\n{niche}:")
         for p in top:
             print(f"  {p[niche + '_rank']}. {p['district']} ({p['id']}) — оценка {p[niche + '_score']}, "
-                  f"обычно {p[niche + '_expected']}, здесь {p[niche + '_actual']}; плюсы {p[niche + '_pros']}, минус {p[niche + '_cons']}")
+                  f"обычно {p[niche + '_expected']}, здесь {p[niche + '_actual']}, у соседей {p[niche + '_near_actual']} "
+                  f"при обычных {p[niche + '_near_expected']}; плюсы {p[niche + '_pros']}, минус {p[niche + '_cons']}")

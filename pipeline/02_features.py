@@ -203,6 +203,9 @@ def add_surroundings(grid: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     tall = ((b["levels"] >= 4) & (b["area"] >= 300)).groupby(b["id"]).sum()
     grid["shop_area"] = grid["id"].map(shops).fillna(0)
     grid["tall_buildings"] = grid["id"].map(tall).fillna(0).astype(int)
+    # Для подписи «Аудитория рядом» на сайте (в модель не идут)
+    for feature, tag in (("dormitories", "dormitory"), ("kindergartens", "kindergarten")):
+        grid[feature] = grid["id"].map((b["building"] == tag).groupby(b["id"]).sum()).fillna(0).astype(int)
     return grid
 
 

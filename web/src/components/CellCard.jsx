@@ -1,6 +1,6 @@
-import { ArrowLeft, Banknote, Bus, Check, ChevronDown, ExternalLink, Landmark, Minus, Users } from 'lucide-react';
+import { ArrowLeft, Baby, Banknote, Bus, Check, ChevronDown, ExternalLink, GraduationCap, Landmark, Minus, Users, UsersRound } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { formatExpected, formatNumber, scoreText } from '../lib/format.js';
+import { audienceText, formatExpected, formatNumber, scoreText } from '../lib/format.js';
 import Pips from './Pips.jsx';
 
 function Metric({ icon: Icon, label, children }) {
@@ -8,6 +8,21 @@ function Metric({ icon: Icon, label, children }) {
     <div className="metric">
       <dt><Icon size={18} aria-hidden="true" />{label}</dt>
       <dd>{children}</dd>
+    </div>
+  );
+}
+
+const AUDIENCE_ICONS = { youth: GraduationCap, families: Baby, mixed: GraduationCap };
+
+// Возраст жителей по квадратам неизвестен: подсказываем по вузам, общежитиям, школам и детсадам рядом
+function Audience({ cell }) {
+  if (cell.audience === undefined) return null; // старый файл данных без этих полей
+  const { title, detail } = audienceText(cell);
+  const Icon = AUDIENCE_ICONS[cell.audience] ?? UsersRound;
+  return (
+    <div className="metric audience">
+      <dt><Icon size={18} aria-hidden="true" />Аудитория рядом</dt>
+      <dd>{title}<small>{detail}</small></dd>
     </div>
   );
 }
@@ -95,7 +110,7 @@ export default function CellCard({ cell, niche, places, onBack }) {
         <>
           <div className={crowded ? 'verdict crowded' : 'verdict'}>
             <p className="verdict-score"><strong>{score}</strong><span>из 100</span></p>
-            <p>{crowded ? 'Таких заведений здесь уже больше, чем обычно бывает в похожих местах' : scoreText(score)}</p>
+            <p>{crowded ? 'Здесь и в соседних квадратах таких заведений уже больше, чем обычно бывает в похожих местах' : scoreText(score)}</p>
           </div>
 
           <div className={crowded ? 'compare crowded' : 'compare'}>
@@ -104,6 +119,14 @@ export default function CellCard({ cell, niche, places, onBack }) {
               <strong>{get('actual')}</strong>
             </p>
             <Pips expected={get('expected')} actual={get('actual')} />
+            {get('near_actual') != null && (
+              // Оценка считается по квадрату вместе с соседями: конкурент через дорогу тоже конкурент
+              <p className="near">
+                В 8 соседних квадратах обычно{' '}
+                <strong>{formatExpected(get('near_expected'), get('near_actual'))}</strong>, там:{' '}
+                <strong>{get('near_actual')}</strong>
+              </p>
+            )}
             <Places places={places} niche={niche} />
             <a className="check-link" href={searchLink(cell.bounds, niche.search)} target="_blank" rel="noreferrer">
               Проверить в 2ГИС<ExternalLink size={16} aria-hidden="true" />
@@ -116,6 +139,7 @@ export default function CellCard({ cell, niche, places, onBack }) {
           <h3>Что вокруг</h3>
           <dl className="metrics">
             <Metric icon={Users} label="Жители">≈ {formatNumber(Math.round(cell.population / 100) * 100)}</Metric>
+            <Audience cell={cell} />
             <Metric icon={Bus} label="Остановки">{cell.stops}</Metric>
             <Metric icon={Landmark} label={niche.anchorsLabel}>{get('anchors')}</Metric>
             {cell.rent_per_m2 != null && (
